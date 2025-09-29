@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奥林匹斯十二主神卡牌</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('universe.png'); /* 设置背景图片 */
+            background-size: cover; /* 使背景图片覆盖整个页面 */
+            background-position: center;
+            font-family: Arial, sans-serif;
+            background-color: #faf0cd;
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            font-family: 'Poppins', sans-serif; /* 默认字体为 Poppins */
+        }
+        h1 {
+            font-size: 5rem; /* 放大标题 */
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #f0c420; /* 设置标题的颜色 */
+            font-family: 'Cinzel', serif; /* 更换为古希腊风格字体 */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+        .scene {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            perspective: 1200px;
+        }
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+        .card {
+            position: absolute;
+            width: 180px;
+            height: 220px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.5s;
+            cursor: pointer;
+            top: 220px; /* 让卡牌稍微往下移 */
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .card:hover img {
+            transform: scale(1.1); /* 鼠标悬浮时图片放大 */
+        }
+        .description {
+            position: absolute;
+            top: 100px; /* 将描述框移动到大标题下方 */
+            font-size: 1.1rem;
+            color: white;
+            text-align: center;
+            width: 70%;
+            max-width: 600px;
+            opacity: 0; /* 初始化时介绍不可见 */
+            transition: opacity 0.3s ease;
+            font-family: 'Cinzel', serif; /* 更换为古希腊风格字体 */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); /* 添加黑色描边效果 */
+        }
+        .card:hover ~ #description {
+            opacity: 1; /* 鼠标悬浮卡片时显示描述 */
+        }
+    </style>
+</head>
+<body>
+    <h1>Twelve Olympians Cards</h1>
+    <div class="scene">
+        <div id="carousel" class="carousel"></div>
+    </div>
+    <div id="description" class="description"></div>
+
+    <script>
+        const images = [
+            "阿波罗.jpg", "阿尔忒弥斯.jpg", "阿弗洛狄特.jpg", "阿瑞斯.jpg", "波塞冬.jpg", 
+            "德墨忒尔.jpg", "狄奥尼索斯.jpg", "赫尔墨斯.jpg", "赫菲斯托斯.jpg", "雅典娜.jpg",
+            "宙斯.jpg", "赫拉.jpg"
+        ];
+
+        const descriptions = {
+            "阿波罗": "Apollo - God of the Sun, music, and prophecy. Known for his beautiful music and his ability to bring light to the world. He also plays a role in healing and guiding mortals.",
+            "阿尔忒弥斯": "Artemis - Goddess of the hunt and the moon. She is the protector of young women and the goddess of wilderness and hunting.",
+            "阿弗洛狄特": "Aphrodite - Goddess of love and beauty. Known for her extraordinary beauty and the power to make others fall in love.",
+            "阿瑞斯": "Ares - God of war. A fierce and bloody god, he represents the violent and chaotic aspect of battle.",
+            "波塞冬": "Poseidon - God of the sea. Master of the oceans, he controls the seas and all marine life.",
+            "德墨忒尔": "Demeter - Goddess of the harvest and agriculture. She is the protector of the earth's crops and the seasons.",
+            "狄奥尼索斯": "Dionysus - God of wine and revelry. He is also associated with theater, pleasure, and ecstasy.",
+            "赫尔墨斯": "Hermes - Messenger of the gods. Known for his speed and trickery, he also guides souls to the underworld.",
+            "赫菲斯托斯": "Hephaestus - God of fire and craftsmanship. The blacksmith of the gods, he creates magical items and weapons.",
+            "雅典娜":"Athena - Goddess of wisdom, war, and craftsmanship. She is the protector of heroes and the patron deity of Athens, known for her strategic warfare and intelligence.",
+            "赫拉": "Hera - Queen of the gods, goddess of marriage. She is the protector of women and the goddess of family and marriage.",
+            "宙斯": "Zeus - King of the gods, ruler of Mount Olympus. The god of thunder and lightning, he is the most powerful of the Olympian gods."
+        };
+
+        const carousel = document.getElementById("carousel");
+        const descriptionBox = document.getElementById("description");
+        const totalCards = images.length;
+        const angleStep = 360 / totalCards;
+        let currentAngle = 0;
+        let startX = 0;
+        let isDragging = false;
+        let activeCard = null;
+
+        images.forEach((src, index) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = src.split(".")[0];
+            
+            card.appendChild(img);
+            carousel.appendChild(card);
+            
+            const angle = index * angleStep;
+            const radius = 400;
+            const x = Math.sin(angle * (Math.PI / 180)) * radius;
+            const z = Math.cos(angle * (Math.PI / 180)) * radius;
+            card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+            
+            card.addEventListener("click", () => {
+                if (activeCard) {
+                    activeCard.style.transform = `rotateY(${activeCard.dataset.angle}deg) translateZ(400px)`;
+                    descriptionBox.style.opacity = 0;  // 点击时介绍消失
+                }
+                if (card === activeCard) {
+                    card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`; // 恢复图片
+                    descriptionBox.style.opacity = 0; // 恢复介绍消失
+                    activeCard = null;  // 清空当前激活的卡片
+                } else {
+                    card.style.transform = `scale(1.5) rotateY(${angle}deg) translateZ(${radius}px)`;
+                    card.dataset.angle = angle;
+                    activeCard = card;
+                    descriptionBox.innerText = descriptions[img.alt] || "";
+                    descriptionBox.style.opacity = 1; // 显示介绍
+                }
+            });
+
+            card.addEventListener("mouseover", () => {
+                descriptionBox.innerText = descriptions[img.alt] || "";
+                descriptionBox.style.opacity = 1;
+            });
+
+            card.addEventListener("mouseout", () => {
+                if (card !== activeCard) {
+                    descriptionBox.style.opacity = 0;
+                }
+            });
+        });
+
+        carousel.addEventListener("mousedown", (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            e.preventDefault();
+        });
+        
+        document.addEventListener("mouseup", () => {
+            isDragging = false;
+        });
+        
+        document.addEventListener("mousemove", (e) => {
+            if (!isDragging) return;
+            let deltaX = e.clientX - startX;
+            currentAngle += deltaX * 0.2;
+            carousel.style.transform = `rotateY(${currentAngle}deg)`;
+            startX = e.clientX;
+        });
+    </script>
+</body>
+</html>

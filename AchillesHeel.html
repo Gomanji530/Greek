@@ -1,0 +1,96 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <script src="lib/bindings/utils.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+        crossorigin="anonymous"
+    />
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+        crossorigin="anonymous"
+    ></script>
+
+    <center>
+        <h1>Achilles Heel</h1>
+    </center>
+    <style type="text/css">
+        #mynetwork {
+            width: 100%;
+            height: 100vh;
+            background-color: #fff8dc; /* 浅黄色背景 */
+            border: 1px solid lightgray;
+            position: relative;
+            float: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" style="width: 100%">
+        <div id="mynetwork" class="card-body"></div>
+    </div>
+
+    <script type="text/javascript">
+        function drawGraph() {
+            var container = document.getElementById('mynetwork');
+
+            // 设置节点和边
+            var nodes = new vis.DataSet([
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Achilles", "label": "Achilles", "shape": "dot", "title": "Greek Hero, killed by an arrow to the heel"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Thetis", "label": "Thetis", "shape": "dot", "title": "Sea Goddess, Achilles' mother"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Peleus", "label": "Peleus", "shape": "dot", "title": "Achilles' father, King of the Myrmidons"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "RiverStyx", "label": "River Styx", "shape": "dot", "title": "River into which Thetis dipped Achilles"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Paris", "label": "Paris", "shape": "dot", "title": "Prince of Troy, killed Achilles with an arrow"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Hector", "label": "Hector", "shape": "dot", "title": "Trojan Prince, enemy of Achilles in the Trojan War"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Troy", "label": "Troy", "shape": "dot", "title": "The city where the Trojan War took place"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "TrojanWar", "label": "Trojan War", "shape": "dot", "title": "The war between Greeks and Trojans"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "GreekArmy", "label": "Greek Army", "shape": "dot", "title": "The army of Greece in the Trojan War"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "TheGods", "label": "The Gods", "shape": "dot", "title": "The gods that influenced the Trojan War"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Homer", "label": "Homer", "shape": "dot", "title": "The poet who wrote about the Trojan War in 'Iliad'"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "AchillesHeel", "label": "Achilles' Heel", "shape": "dot", "title": "Achilles' only weakness, his fatal flaw"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "TheArrow", "label": "The Arrow", "shape": "dot", "title": "The arrow that killed Achilles"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "Patroclus", "label": "Patroclus", "shape": "dot", "title": "Achilles' close friend, killed in the war"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "ThetisAttempt", "label": "Thetis' Attempt", "shape": "dot", "title": "The attempt by Thetis to make Achilles invulnerable"},
+                {"color": "#d2b48c", "font": {"color": "black"}, "id": "AchillesArmor", "label": "Achilles' Armor", "shape": "dot", "title": "The armor that symbolized Achilles' invincibility"}
+            ]);
+
+            var edges = new vis.DataSet([
+                {"from": "Thetis", "label": "is mother of", "to": "Achilles"},
+                {"from": "Peleus", "label": "is father of", "to": "Achilles"},
+                {"from": "Thetis", "label": "dipped Achilles in", "to": "RiverStyx"},
+                {"from": "Achilles", "label": "has weakness in", "to": "AchillesHeel"},
+                {"from": "Achilles", "label": "fought in the war with", "to": "Paris"},
+                {"from": "Hector", "label": "fought against", "to": "Achilles"},
+                {"from": "TrojanWar", "label": "participated in", "to": "Achilles"},
+                {"from": "GreekArmy", "label": "fought against Trojans", "to": "Troy"},
+                {"from": "AchillesArmor", "label": "wore as symbol of invincibility", "to": "Achilles"},
+                {"from": "ThetisAttempt", "label": "tried to make Achilles invulnerable", "to": "Achilles"},
+                {"from": "AchillesHeel", "label": "was the weakness Paris exploited", "to": "Paris"},
+                {"from": "TheArrow", "label": "struck Achilles' heel", "to": "AchillesHeel"},
+                {"from": "Patroclus", "label": "was a close friend of", "to": "Achilles"},
+                {"from": "TheGods", "label": "influenced the events of", "to": "TrojanWar"}
+            ]);
+
+            var data = {nodes: nodes, edges: edges};
+
+            var options = {
+                physics: {
+                    enabled: true
+                }
+            };
+
+            var network = new vis.Network(container, data, options);
+
+            return network;
+        }
+
+        drawGraph();
+    </script>
+</body>
+</html>

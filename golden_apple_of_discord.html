@@ -1,0 +1,102 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <script src="lib/bindings/utils.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+        crossorigin="anonymous"
+    />
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+        crossorigin="anonymous"
+    ></script>
+
+    <center>
+        <h1>Golden Apple</h1>
+    </center>
+    <style type="text/css">
+        #mynetwork {
+            width: 100%;
+            height: 100vh;
+            background-color: #d5f5d5; /* 浅绿色背景 */
+            border: 1px solid lightgray;
+            position: relative;
+            float: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" style="width: 100%">
+        <div id="mynetwork" class="card-body"></div>
+    </div>
+
+    <script type="text/javascript">
+        // initialize global variables.
+        var edges;
+        var nodes;
+        var network;
+        var container;
+        var options, data;
+
+        // This method is responsible for drawing the graph, returns the drawn network
+        function drawGraph() {
+            var container = document.getElementById('mynetwork');
+
+            // parsing and collecting nodes and edges from the python
+            nodes = new vis.DataSet([
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Hera", "label": "Hera", "shape": "dot", "title": "Goddess of Marriage, promised power and wealth"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Athena", "label": "Athena", "shape": "dot", "title": "Goddess of Wisdom, promised wisdom and victory in war"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Aphrodite", "label": "Aphrodite", "shape": "dot", "title": "Goddess of Love, promised Helen to Paris"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Paris", "label": "Paris", "shape": "dot", "title": "Trojan Prince, the judge of the golden apple dispute"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Zeus", "label": "Zeus", "shape": "dot", "title": "King of the Gods, decided who would judge the dispute"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Helen", "label": "Helen", "shape": "dot", "title": "Queen of Sparta, wife of Menelaus, awarded to Paris"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Menelaus", "label": "Menelaus", "shape": "dot", "title": "King of Sparta, husband of Helen"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Troy", "label": "Troy", "shape": "dot", "title": "The city of Paris, where the Trojan War began"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "Sparta", "label": "Sparta", "shape": "dot", "title": "The city-state of Helen and Menelaus"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "TheGoldenApple", "label": "The Golden Apple", "shape": "dot", "title": "The apple inscribed 'For the Fairest'"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "TheTrojanWar", "label": "The Trojan War", "shape": "dot", "title": "The war fought between the Greeks and Trojans"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "TheGreeks", "label": "The Greeks", "shape": "dot", "title": "The Greek coalition fighting the Trojans"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "TheTrojans", "label": "The Trojans", "shape": "dot", "title": "The defenders of Troy in the war"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "TheJudgmentOfParis", "label": "The Judgment of Paris", "shape": "dot", "title": "The judgment that led to the Trojan War"},
+                {"color": "#6b8e23", "font": {"color": "black"}, "id": "TheAppleOfDiscord", "label": "The Apple of Discord", "shape": "dot", "title": "The apple that caused the dispute"}
+            ]);
+
+            edges = new vis.DataSet([
+                {"from": "Zeus", "label": "decided the judge of the dispute", "to": "Paris"},
+                {"from": "Hera", "label": "promised power and wealth", "to": "Paris"},
+                {"from": "Athena", "label": "promised wisdom and victory in war", "to": "Paris"},
+                {"from": "Aphrodite", "label": "promised Helen", "to": "Paris"},
+                {"from": "Helen", "label": "awarded to Paris", "to": "Paris"},
+                {"from": "Menelaus", "label": "husband of Helen", "to": "Helen"},
+                {"from": "TheGoldenApple", "label": "inscribed 'For the Fairest'", "to": "Hera"},
+                {"from": "TheGoldenApple", "label": "inscribed 'For the Fairest'", "to": "Athena"},
+                {"from": "TheGoldenApple", "label": "inscribed 'For the Fairest'", "to": "Aphrodite"},
+                {"from": "Sparta", "label": "conflict between the two due to Helen's abduction", "to": "Troy"},
+                {"from": "TheTrojanWar", "label": "The Greeks fought in the war", "to": "TheGreeks"},
+                {"from": "TheTrojanWar", "label": "The Trojans defended against the Greeks", "to": "TheTrojans"},
+                {"from": "TheJudgmentOfParis", "label": "led to the Trojan War", "to": "TheTrojanWar"},
+                {"from": "TheAppleOfDiscord", "label": "caused the dispute and war", "to": "TheTrojanWar"}
+            ]);
+
+            var data = {nodes: nodes, edges: edges};
+
+            var options = {
+                physics: {
+                    enabled: true
+                }
+            };
+
+            network = new vis.Network(container, data, options);
+
+            return network;
+        }
+        drawGraph();
+    </script>
+</body>
+</html>

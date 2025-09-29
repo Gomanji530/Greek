@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End of the Mythological Era</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('结束背景.png'); /* 设置背景图片 */
+            background-size: cover; /* 使背景图片覆盖整个页面 */
+            background-position: center;
+            background-color: #faf0cd; 
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 3em;
+            color: rgb(250, 250, 241);
+            text-shadow: 2px 2px 4px #4e3d05;
+        }
+
+        section {
+            padding: 25px;
+            background-color: rgba(240, 228, 194, 0.5);
+            border-radius: 20px;
+            margin: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #d1b68c;
+            color: #6d6b68;
+        }
+
+        nav {
+            position: relative;
+            width: 100%;
+        }
+
+        /* 图标的样式 */
+        #Continue-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 20px; 
+            text-decoration: none;
+        }
+
+        #home-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            text-decoration: none;
+        }
+
+
+
+        /* 图标的大小 */
+        #Continue-icon img,
+        #home-icon img{
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: 2px solid #d6cdbe;
+        }
+
+        /* 图片容器样式 */
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+
+        .image-container img {
+            height: auto;
+            max-height: 150px; /* 设置两张图片高度一致 */
+        }
+
+        .image-container img:first-child {
+            width: auto;
+            margin-right: 0px; /* 往右移动 */
+        }
+
+        .image-container img:last-child {
+            width: auto;
+            margin-left: 450px; /* 往左移动 */
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>End of the Mythological Era</h1>
+    </header>
+
+    <section>
+        <p>With the rise of philosophical thought and the influence of other cultures, the mythological era began to decline. This section marks the end of ancient Greek mythology. Although the mythological story has come to an end, many cultural relics, sculptures, and paintings related to ancient Greek mythology have been passed down in history for future reference.</p>
+
+        <p>Click on the image on the right below and you will be redirected to the "British Museum: Ancient Greek and Roman Pantheon" website to explore the artifacts related to the twelve Olympian gods preserved in the British Museum.</p>
+        
+        <!-- 图片容器 -->
+        <!-- 图片容器 -->
+        <div class="image-container">
+            <!-- <a href="艺术馆.html"></a> 
+            <img src="艺术馆.png" alt="艺术馆">  -->
+            <a href="大英博物馆.html" title="British Museum: Ancient Greek and Roman Pantheon">
+            <img src="博物馆.png" alt="博物馆">
+            </a>
+        </div>
+
+
+        <!-- 插入图标 -->
+        <a id="Continue-icon" href="延续.html">
+            <img src="Continue-icon.png" alt="Continue">
+        </a>
+
+        <a id="home-icon" href="首页.html">
+            <img src="home-icon.png" alt="Home">
+        </a>
+
+    </section>
+</body>
+</html>

@@ -1,0 +1,1727 @@
+﻿[
+  {
+    "p": {
+      "start": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "end": {
+        "identity": 0,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "卡俄斯",
+          "name": "Chaos",
+          "nickname": "God of Chaos"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:0"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "relationship": {
+            "identity": 0,
+            "start": 1,
+            "end": 0,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:0",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:0"
+          },
+          "end": {
+            "identity": 0,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "卡俄斯",
+              "name": "Chaos",
+              "nickname": "God of Chaos"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:0"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "relationship": {
+            "identity": 1,
+            "start": 2,
+            "end": 1,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:1",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 3,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "克罗诺斯",
+          "nickname": "King of the Titans",
+          "name": "Cronus"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:3"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 3,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "克罗诺斯",
+              "nickname": "King of the Titans",
+              "name": "Cronus"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:3"
+          },
+          "relationship": {
+            "identity": 2,
+            "start": 3,
+            "end": 2,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:2",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:3",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 4,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "瑞亚",
+          "name": "Rhea",
+          "nickname": "Goddess of Time"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:4"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 4,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "瑞亚",
+              "name": "Rhea",
+              "nickname": "Goddess of Time"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:4"
+          },
+          "relationship": {
+            "identity": 3,
+            "start": 4,
+            "end": 2,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:3",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:4",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 5,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "俄刻阿诺斯",
+          "nickname": "God of the Ocean",
+          "name": "Okeanos"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:5"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 5,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "俄刻阿诺斯",
+              "nickname": "God of the Ocean",
+              "name": "Okeanos"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:5"
+          },
+          "relationship": {
+            "identity": 4,
+            "start": 5,
+            "end": 2,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:4",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:5",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 6,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "忒弥斯",
+          "nickname": "Goddess of Law and Justice",
+          "name": "Themis"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:6"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 6,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "忒弥斯",
+              "nickname": "Goddess of Law and Justice",
+              "name": "Themis"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:6"
+          },
+          "relationship": {
+            "identity": 5,
+            "start": 6,
+            "end": 2,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:5",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:6",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 7,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "许珀里翁",
+          "nickname": "God of Watchfulness",
+          "name": "Hyperion"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:7"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 7,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "许珀里翁",
+              "nickname": "God of Watchfulness",
+              "name": "Hyperion"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:7"
+          },
+          "relationship": {
+            "identity": 6,
+            "start": 7,
+            "end": 2,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:6",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:7",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 8,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "克里奥斯",
+          "nickname": "God of Heavenly Constellations",
+          "name": "Crius"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:8"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 8,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "克里奥斯",
+              "nickname": "God of Heavenly Constellations",
+              "name": "Crius"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:8"
+          },
+          "relationship": {
+            "identity": 7,
+            "start": 8,
+            "end": 2,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:7",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:8",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 9,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "科俄斯",
+          "nickname": "God of the Sky and Intelligence",
+          "name": "Coeus"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:9"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 9,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "科俄斯",
+              "nickname": "God of the Sky and Intelligence",
+              "name": "Coeus"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:9"
+          },
+          "relationship": {
+            "identity": 8,
+            "start": 9,
+            "end": 2,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:8",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:9",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 10,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "伊阿布托斯",
+          "nickname": "Father of Humanity",
+          "name": "Iapetus"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:10"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 10,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "伊阿布托斯",
+              "nickname": "Father of Humanity",
+              "name": "Iapetus"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:10"
+          },
+          "relationship": {
+            "identity": 9,
+            "start": 10,
+            "end": 2,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:9",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:10",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 11,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "泰西斯",
+          "nickname": "Goddess of the Ocean",
+          "name": "Tethys"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:11"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 11,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "泰西斯",
+              "nickname": "Goddess of the Ocean",
+              "name": "Tethys"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:11"
+          },
+          "relationship": {
+            "identity": 10,
+            "start": 11,
+            "end": 2,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:10",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:11",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 12,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "忒亚",
+          "nickname": "Goddess of Light",
+          "name": "Theia"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:12"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 12,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "忒亚",
+              "nickname": "Goddess of Light",
+              "name": "Theia"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:12"
+          },
+          "relationship": {
+            "identity": 11,
+            "start": 12,
+            "end": 2,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:11",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:12",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 13,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "摩涅莫绪涅",
+          "nickname": "Goddess of Memory",
+          "name": "Mnemosyne"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:13"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 13,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "摩涅莫绪涅",
+              "nickname": "Goddess of Memory",
+              "name": "Mnemosyne"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:13"
+          },
+          "relationship": {
+            "identity": 12,
+            "start": 13,
+            "end": 2,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:12",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:13",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 14,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "福柏",
+          "nickname": "Goddess of Prophecy",
+          "name": "Phoebe"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:14"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "乌拉诺斯",
+          "name": "Uranus",
+          "nickname": "God of the Sky"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 14,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "福柏",
+              "nickname": "Goddess of Prophecy",
+              "name": "Phoebe"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:14"
+          },
+          "relationship": {
+            "identity": 13,
+            "start": 14,
+            "end": 2,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:13",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:14",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "乌拉诺斯",
+              "name": "Uranus",
+              "nickname": "God of the Sky"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 3,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "克罗诺斯",
+          "nickname": "King of the Titans",
+          "name": "Cronus"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:3"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 3,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "克罗诺斯",
+              "nickname": "King of the Titans",
+              "name": "Cronus"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:3"
+          },
+          "relationship": {
+            "identity": 14,
+            "start": 3,
+            "end": 1,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:14",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:3",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 4,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "瑞亚",
+          "name": "Rhea",
+          "nickname": "Goddess of Time"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:4"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 4,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "瑞亚",
+              "name": "Rhea",
+              "nickname": "Goddess of Time"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:4"
+          },
+          "relationship": {
+            "identity": 15,
+            "start": 4,
+            "end": 1,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:15",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:4",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 5,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "俄刻阿诺斯",
+          "nickname": "God of the Ocean",
+          "name": "Okeanos"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:5"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 5,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "俄刻阿诺斯",
+              "nickname": "God of the Ocean",
+              "name": "Okeanos"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:5"
+          },
+          "relationship": {
+            "identity": 16,
+            "start": 5,
+            "end": 1,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:16",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:5",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 6,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "忒弥斯",
+          "nickname": "Goddess of Law and Justice",
+          "name": "Themis"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:6"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 6,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "忒弥斯",
+              "nickname": "Goddess of Law and Justice",
+              "name": "Themis"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:6"
+          },
+          "relationship": {
+            "identity": 17,
+            "start": 6,
+            "end": 1,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:17",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:6",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 7,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "许珀里翁",
+          "nickname": "God of Watchfulness",
+          "name": "Hyperion"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:7"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 7,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "许珀里翁",
+              "nickname": "God of Watchfulness",
+              "name": "Hyperion"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:7"
+          },
+          "relationship": {
+            "identity": 18,
+            "start": 7,
+            "end": 1,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:18",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:7",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 8,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "克里奥斯",
+          "nickname": "God of Heavenly Constellations",
+          "name": "Crius"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:8"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 8,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "克里奥斯",
+              "nickname": "God of Heavenly Constellations",
+              "name": "Crius"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:8"
+          },
+          "relationship": {
+            "identity": 19,
+            "start": 8,
+            "end": 1,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:19",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:8",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 9,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "科俄斯",
+          "nickname": "God of the Sky and Intelligence",
+          "name": "Coeus"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:9"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 9,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "科俄斯",
+              "nickname": "God of the Sky and Intelligence",
+              "name": "Coeus"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:9"
+          },
+          "relationship": {
+            "identity": 20,
+            "start": 9,
+            "end": 1,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:20",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:9",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 10,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "伊阿布托斯",
+          "nickname": "Father of Humanity",
+          "name": "Iapetus"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:10"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 10,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "伊阿布托斯",
+              "nickname": "Father of Humanity",
+              "name": "Iapetus"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:10"
+          },
+          "relationship": {
+            "identity": 21,
+            "start": 10,
+            "end": 1,
+            "type": "SON_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:21",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:10",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 11,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "泰西斯",
+          "nickname": "Goddess of the Ocean",
+          "name": "Tethys"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:11"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 11,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "泰西斯",
+              "nickname": "Goddess of the Ocean",
+              "name": "Tethys"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:11"
+          },
+          "relationship": {
+            "identity": 22,
+            "start": 11,
+            "end": 1,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:22",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:11",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 12,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "忒亚",
+          "nickname": "Goddess of Light",
+          "name": "Theia"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:12"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 12,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "忒亚",
+              "nickname": "Goddess of Light",
+              "name": "Theia"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:12"
+          },
+          "relationship": {
+            "identity": 23,
+            "start": 12,
+            "end": 1,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:23",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:12",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 13,
+        "labels": [
+          "十二泰坦"
+        ],
+        "properties": {
+          "chinesename": "摩涅莫绪涅",
+          "nickname": "Goddess of Memory",
+          "name": "Mnemosyne"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:13"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "原始神"
+        ],
+        "properties": {
+          "chinesename": "盖亚",
+          "name": "Gaia",
+          "nickname": "Mother Earth"
+        },
+        "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 13,
+            "labels": [
+              "十二泰坦"
+            ],
+            "properties": {
+              "chinesename": "摩涅莫绪涅",
+              "nickname": "Goddess of Memory",
+              "name": "Mnemosyne"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:13"
+          },
+          "relationship": {
+            "identity": 24,
+            "start": 13,
+            "end": 1,
+            "type": "DAUGHTER_OF",
+            "properties": {
+
+            },
+            "elementId": "5:f48463e8-0908-46a4-9fa0-276979433423:24",
+            "startNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:13",
+            "endNodeElementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "原始神"
+            ],
+            "properties": {
+              "chinesename": "盖亚",
+              "name": "Gaia",
+              "nickname": "Mother Earth"
+            },
+            "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  }
+]

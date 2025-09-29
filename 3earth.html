@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System</title>
+  <style>
+    body { margin: 0; }
+    canvas { display: block; }
+  </style>
+  <!-- Include dat.gui library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+</head>
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    var renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = true; // Enable zooming with mouse wheel
+    controls.enablePan = true; // Enable panning
+    controls.enableDamping = true; // Add damping for smoothness
+    controls.dampingFactor = 0.25; // Damping factor (less drag)
+    controls.rotateSpeed = 0.35; // Rotation speed of the camera
+
+    var mercuryGeometry = new THREE.SphereBufferGeometry(8, 32, 32);
+    var mercuryTexture = new THREE.TextureLoader().load('./images/earth.jpg');
+    var mercuryMaterial = new THREE.MeshBasicMaterial({ map: mercuryTexture });
+    var mercury = new THREE.Mesh(mercuryGeometry, mercuryMaterial);
+    scene.add(mercury);
+
+    camera.position.z = 88;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update(); // Update OrbitControls
+      mercury.rotation.y += 0.001;
+      renderer.render(scene, camera);
+    }
+
+    function setupGUI() {
+      // Create a GUI (dat.GUI)
+      const gui = new dat.GUI();
+
+      // Earth information
+      const earthInfo = {
+        "Name": "Earth",
+        "Adjective": "Earthly, Terran, Telluric",
+        "Distance from Sun": "Perihelion: 147,095,000 km (0.983 AU), Aphelion: 152,100,000 km (1.017 AU)",
+        "Orbital Period": "365.256 days",
+        "Rotation Period": "0.99726968 days (sidereal), 1.0 days (solar)",
+        "Equatorial Radius": "6,371.0 km",
+        "Surface Gravity": "9.81 m/s²",
+        "Mass": "5.972 × 10^24 kg",
+        "Surface Temperature": "Min: 184 K, Mean: 288 K, Max: 331 K",
+        "Composition": {
+          "Nitrogen": "78.08%",
+          "Oxygen": "20.95%",
+          "Argon": "0.93%",
+          "Carbon Dioxide": "0.04%",
+          "Others": "0.1% (including water vapor, methane, and trace gases)"
+        }
+      };
+
+      // Display Earth information using dat.GUI
+      const folderInfo = gui.addFolder('Earth Information');
+      folderInfo.add(earthInfo, 'Name').name('Name');
+      folderInfo.add(earthInfo, 'Adjective').name('Adjective');
+      folderInfo.add(earthInfo, 'Distance from Sun').name('Distance from Sun');
+      folderInfo.add(earthInfo, 'Orbital Period').name('Orbital Period');
+      folderInfo.add(earthInfo, 'Rotation Period').name('Rotation Period');
+      folderInfo.add(earthInfo, 'Equatorial Radius').name('Equatorial Radius');
+      folderInfo.add(earthInfo, 'Surface Gravity').name('Surface Gravity');
+      folderInfo.add(earthInfo, 'Mass').name('Mass');
+      folderInfo.add(earthInfo, 'Surface Temperature').name('Surface Temperature');
+      
+      const compositionFolder = folderInfo.addFolder('Composition');
+      compositionFolder.add(earthInfo.Composition, 'Nitrogen').name('Nitrogen');
+      compositionFolder.add(earthInfo.Composition, 'Oxygen').name('Oxygen');
+      compositionFolder.add(earthInfo.Composition, 'Argon').name('Argon');
+      compositionFolder.add(earthInfo.Composition, 'Carbon Dioxide').name('Carbon Dioxide');
+      compositionFolder.add(earthInfo.Composition, 'Others').name('Others');
+    }
+
+    // Call setupGUI function to initialize the GUI
+    setupGUI();
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuation of Mythological Stories</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('延续背景.png'); /* 设置背景图片 */
+            background-size: cover; /* 使背景图片覆盖整个页面 */
+            background-position: center;
+            background-color: #faf0cd; 
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 3em;
+            color: rgb(250, 250, 241);
+            text-shadow: 2px 2px 4px #4e3d05;
+        }
+
+        section {
+            padding: 25px;
+            background-color: rgba(240, 228, 194, 0.5);
+            border-radius: 20px;
+            margin: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #d1b68c;
+            color: #6d6b68;
+        }
+
+        nav {
+            position: relative;
+            width: 100%;
+        }
+
+        /* 图标的样式 */
+        #Trojan-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 20px; 
+            text-decoration: none;
+        }
+
+        #home-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            text-decoration: none;
+        }
+
+        #End-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            text-decoration: none;
+        }
+
+        /* 图标的大小 */
+        #Trojan-icon img,
+        #home-icon img,
+        #End-icon img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: 2px solid #d6cdbe;
+        }
+
+        /* 图片容器样式 */
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+
+        .image-container img {
+            height: auto;
+            max-height: 150px; /* 设置两张图片高度一致 */
+        }
+
+        .image-container img:first-child {
+            width: auto;
+            margin-right: 0px; /* 往右移动 */
+        }
+
+        .image-container img:last-child {
+            width: auto;
+            margin-left: 250px; /* 往左移动 */
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Continuation of Mythological Stories</h1>
+    </header>
+
+    <section>
+        <p>After the Trojan Horse incident, many legendary stories continued in ancient Greek mythology, mainly involving the hero's return after the war, revenge, and the establishment of a new kingdom. The left picture below is the story of Odysseus. After the fall of Troy, the Greek hero Odysseus embarked on a journey home. However, he drifted at sea for ten years due to offending the sea god Poseidon, experiencing numerous dangers. Eventually, with the help of Athena, he returned to Ithaca and regained the throne.</p>
+
+        <p>The story of King Oedipus is one of the most famous tragedies in ancient Greek mythology. Click on the image on the right below, and you will see the visualization of the plot of the characters in the story of Oedipus Rex. This will visually show the direction of the plot and the conflicts between the characters, enhancing the visualization of the story.</p>
+
+        
+        <!-- 图片容器 -->
+        <!-- 图片容器 -->
+        <div class="image-container">
+            <img src="奥得赛.png" alt="Trajan Scene">
+            <a href="Plot visualization of King Oedipus.html" title="Plot visualization of King Oedipus">
+                <img src="俄狄浦斯.png" alt="Oedipus">
+            </a>
+        </div>
+
+
+        <!-- 插入图标 -->
+        <a id="Trojan-icon" href="特洛伊.html">
+            <img src="Trojan-icon.png" alt="Trojan">
+        </a>
+
+        <a id="home-icon" href="首页.html">
+            <img src="home-icon.png" alt="Home">
+        </a>
+
+        <a id="End-icon" href="结束.html">
+            <img src="End-icon.png" alt="End">
+        </a>
+    </section>
+</body>
+</html>

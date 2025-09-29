@@ -1,0 +1,618 @@
+﻿[
+  {
+    "n": {
+      "identity": 0,
+      "labels": [
+        "原始神"
+      ],
+      "properties": {
+        "chinesename": "卡俄斯",
+        "name": "Chaos",
+        "nickname": "God of Chaos"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:0"
+    }
+  },
+  {
+    "n": {
+      "identity": 1,
+      "labels": [
+        "原始神"
+      ],
+      "properties": {
+        "chinesename": "盖亚",
+        "name": "Gaia",
+        "nickname": "Mother Earth"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:1"
+    }
+  },
+  {
+    "n": {
+      "identity": 2,
+      "labels": [
+        "原始神"
+      ],
+      "properties": {
+        "chinesename": "乌拉诺斯",
+        "name": "Uranus",
+        "nickname": "God of the Sky"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:2"
+    }
+  },
+  {
+    "n": {
+      "identity": 3,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "克罗诺斯",
+        "nickname": "King of the Titans",
+        "name": "Cronus"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:3"
+    }
+  },
+  {
+    "n": {
+      "identity": 4,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "瑞亚",
+        "name": "Rhea",
+        "nickname": "Goddess of Time"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:4"
+    }
+  },
+  {
+    "n": {
+      "identity": 5,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "俄刻阿诺斯",
+        "nickname": "God of the Ocean",
+        "name": "Okeanos"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:5"
+    }
+  },
+  {
+    "n": {
+      "identity": 6,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "忒弥斯",
+        "nickname": "Goddess of Law and Justice",
+        "name": "Themis"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:6"
+    }
+  },
+  {
+    "n": {
+      "identity": 7,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "许珀里翁",
+        "nickname": "God of Watchfulness",
+        "name": "Hyperion"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:7"
+    }
+  },
+  {
+    "n": {
+      "identity": 8,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "克里奥斯",
+        "nickname": "God of Heavenly Constellations",
+        "name": "Crius"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:8"
+    }
+  },
+  {
+    "n": {
+      "identity": 9,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "科俄斯",
+        "nickname": "God of the Sky and Intelligence",
+        "name": "Coeus"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:9"
+    }
+  },
+  {
+    "n": {
+      "identity": 10,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "伊阿布托斯",
+        "nickname": "Father of Humanity",
+        "name": "Iapetus"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:10"
+    }
+  },
+  {
+    "n": {
+      "identity": 11,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "泰西斯",
+        "nickname": "Goddess of the Ocean",
+        "name": "Tethys"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:11"
+    }
+  },
+  {
+    "n": {
+      "identity": 12,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "忒亚",
+        "nickname": "Goddess of Light",
+        "name": "Theia"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:12"
+    }
+  },
+  {
+    "n": {
+      "identity": 13,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "摩涅莫绪涅",
+        "nickname": "Goddess of Memory",
+        "name": "Mnemosyne"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:13"
+    }
+  },
+  {
+    "n": {
+      "identity": 14,
+      "labels": [
+        "十二泰坦"
+      ],
+      "properties": {
+        "chinesename": "福柏",
+        "nickname": "Goddess of Prophecy",
+        "name": "Phoebe"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:14"
+    }
+  },
+  {
+    "n": {
+      "identity": 15,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "阿弗洛狄特",
+        "nickname": "Goddess of Love and Beauty",
+        "name": "Aphrodite"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:15"
+    }
+  },
+  {
+    "n": {
+      "identity": 16,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "赫利俄斯",
+        "name": "Helios",
+        "nickname": "God of the Sun"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:16"
+    }
+  },
+  {
+    "n": {
+      "identity": 17,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "塞涅勒",
+        "nickname": "Goddess of the Moon",
+        "name": "Selene"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:17"
+    }
+  },
+  {
+    "n": {
+      "identity": 18,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "厄俄斯",
+        "name": "Eos",
+        "nickname": "Goddess of the Dawn"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:18"
+    }
+  },
+  {
+    "n": {
+      "identity": 19,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "勒托",
+        "name": "Leto",
+        "nickname": "Goddess of Motherhood"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:19"
+    }
+  },
+  {
+    "n": {
+      "identity": 20,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "普罗米修斯",
+        "nickname": "God of Forethought",
+        "name": "Prometheus"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:20"
+    }
+  },
+  {
+    "n": {
+      "identity": 21,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "埃庇米修斯",
+        "nickname": "God of Afterthought",
+        "name": "Epimetheus"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:21"
+    }
+  },
+  {
+    "n": {
+      "identity": 22,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "阿忒拉斯",
+        "nickname": "Bearer of the Heavens",
+        "name": "Atlas"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:22"
+    }
+  },
+  {
+    "n": {
+      "identity": 23,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "普勒俄涅",
+        "name": "Pleione",
+        "nickname": "Nymph Goddess"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:23"
+    }
+  },
+  {
+    "n": {
+      "identity": 24,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "墨提斯",
+        "nickname": "Goddess of Wisdom and Good Counsel",
+        "name": "Metis"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:24"
+    }
+  },
+  {
+    "n": {
+      "identity": 25,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "迈亚",
+        "name": "Maia",
+        "nickname": "Goddess of Rain and Wind"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:25"
+    }
+  },
+  {
+    "n": {
+      "identity": 26,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "哈迪斯",
+        "nickname": "God of the Underworld",
+        "name": "Hades"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:26"
+    }
+  },
+  {
+    "n": {
+      "identity": 27,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "波塞冬",
+        "name": "Poseidon",
+        "nickname": "God of the Sea"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:27"
+    }
+  },
+  {
+    "n": {
+      "identity": 28,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "宙斯",
+        "name": "Zeus",
+        "nickname": "King of the Gods"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:28"
+    }
+  },
+  {
+    "n": {
+      "identity": 29,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "赫拉",
+        "name": "Hera",
+        "nickname": "Queen of the Gods"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:29"
+    }
+  },
+  {
+    "n": {
+      "identity": 30,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "德墨忒尔",
+        "nickname": "Goddess of Agriculture",
+        "name": "Demeter"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:30"
+    }
+  },
+  {
+    "n": {
+      "identity": 31,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "赫斯提亚",
+        "nickname": "Goddess of Hearth and Home",
+        "name": "Hestia"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:31"
+    }
+  },
+  {
+    "n": {
+      "identity": 32,
+      "labels": [
+        "普通神"
+      ],
+      "properties": {
+        "chinesename": "塞墨勒",
+        "nickname": "Daughter of Heroes",
+        "name": "Semele"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:32"
+    }
+  },
+  {
+    "n": {
+      "identity": 33,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "狄奥尼索斯",
+        "name": "Dionysos",
+        "nickname": "God of Wine"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:33"
+    }
+  },
+  {
+    "n": {
+      "identity": 34,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "阿波罗",
+        "name": "Apollo",
+        "nickname": "God of the Sun"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:34"
+    }
+  },
+  {
+    "n": {
+      "identity": 35,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "阿耳忒弥斯",
+        "nickname": "Goddess of the Hunt",
+        "name": "Artemis"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:35"
+    }
+  },
+  {
+    "n": {
+      "identity": 36,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "阿瑞斯",
+        "name": "Ares",
+        "nickname": "God of War"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:36"
+    }
+  },
+  {
+    "n": {
+      "identity": 37,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "赫菲斯托斯",
+        "name": "Hephaestus",
+        "nickname": "God of Fire"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:37"
+    }
+  },
+  {
+    "n": {
+      "identity": 38,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "赫尔墨斯",
+        "nickname": "Messenger of the Gods",
+        "name": "Hermes"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:38"
+    }
+  },
+  {
+    "n": {
+      "identity": 39,
+      "labels": [
+        "奥林匹斯十二主神"
+      ],
+      "properties": {
+        "chinesename": "雅典娜",
+        "nickname": "Goddess of Wisdom",
+        "name": "Athena"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:39"
+    }
+  },
+  {
+    "n": {
+      "identity": 40,
+      "labels": [
+        "原始神"
+      ],
+      "properties": {
+        "chinesename": "厄洛斯",
+        "name": "Eros",
+        "nickname": "God of Love"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:40"
+    }
+  },
+  {
+    "n": {
+      "identity": 41,
+      "labels": [
+        "原始神"
+      ],
+      "properties": {
+        "chinesename": "塔尔塔洛斯",
+        "nickname": "God of the Abyss",
+        "name": "Tartarus"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:41"
+    }
+  },
+  {
+    "n": {
+      "identity": 42,
+      "labels": [
+        "原始神"
+      ],
+      "properties": {
+        "chinesename": "厄瑞玻斯",
+        "nickname": "God of Darkness",
+        "name": "Erebus"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:42"
+    }
+  },
+  {
+    "n": {
+      "identity": 43,
+      "labels": [
+        "原始神"
+      ],
+      "properties": {
+        "chinesename": "倪克斯",
+        "name": "Nyx",
+        "nickname": "Goddess of Night"
+      },
+      "elementId": "4:f48463e8-0908-46a4-9fa0-276979433423:43"
+    }
+  }
+]

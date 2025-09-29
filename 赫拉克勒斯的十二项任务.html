@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The twelve tasks of Hercules</title>
+  <style>
+    body {
+      background-color: #402F25; /* 设置背景颜色为 #402F25 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: white; /* 设置标题颜色为白色 */
+      margin-bottom: 20px; /* 给标题和地图容器之间添加一些间距 */
+    }
+
+    #map-container {
+      position: relative;
+      width: fit-content;
+      text-align: center;
+    }
+
+    #map-image {
+      display: block;
+      width: 100%;
+    }
+
+    #map-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .tooltip {
+      position: absolute;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 12px; /* 增大文字框的内边距 */
+      border-radius: 3px;
+      display: none;
+      max-width: 350px; /* 增加文字框的最大宽度 */
+      z-index: 10;
+      font-size: 14px; /* 保持适中的字体大小 */
+      word-wrap: break-word; /* 使长文字自动换行 */
+    }
+
+    #hover-image {
+      position: absolute;
+      display: none;
+      max-width: 150px; /* 图片大小 */
+      max-height: 150px;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      z-index: 10;
+      top: 100%; /* 图片位于文字框下方 */
+      margin-top: 10px; /* 与文字框之间的间距 */
+    }
+  </style>
+</head>
+
+<body>
+  <h1>The twelve tasks of Hercules</h1> <!-- 页面标题 -->
+
+  <!-- 地图容器 -->
+  <div id="map-container">
+    <!-- 背景地图图片 -->
+    <img src="古希腊地图.PNG" alt="古希腊地图" id="map-image">
+    <!-- 绘制点和曲线的画布 -->
+    <canvas id="map-canvas"></canvas>
+    <img id="hover-image">
+  </div>
+
+  <script>
+    const points = [
+      { x: 500, y: 360 },
+      { x: 470, y: 385 },
+      { x: 500, y: 350 },
+      { x: 480, y: 360 },
+      { x: 470, y: 350 },
+      { x: 473, y: 367 },
+      { x: 550, y: 420 },
+      { x: 550, y: 150 },
+      { x: 770, y: 200 },
+      { x: 20, y: 260 },
+      { x: 400, y: 420 },
+      { x: 300, y: 500 }
+    ];
+
+    const canvas = document.getElementById('map-canvas');
+    const ctx = canvas.getContext('2d');
+    const mapImage = document.getElementById('map-image');
+
+    mapImage.onload = function () {
+      canvas.width = mapImage.width;
+      canvas.height = mapImage.height;
+      drawPointsAndLines(points);
+      addMouseInteractions(points);
+    };
+
+    function drawPointsAndLines(points) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#973532';
+      ctx.fillStyle = '#973532';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const pointRadius = 2;
+      for (let i = 0; i < points.length; i++) {
+        if (i === 0) {
+          ctx.moveTo(points[i].x, points[i].y);
+        } else {
+          ctx.lineTo(points[i].x, points[i].y);
+        }
+        ctx.arc(points[i].x, points[i].y, pointRadius, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0)';
+        ctx.fill();
+      }
+      ctx.stroke();
+    }
+
+    function addMouseInteractions(points) {
+      const tooltip = document.createElement('div');
+      tooltip.classList.add('tooltip');
+      document.body.appendChild(tooltip);
+      const hoverImage = document.getElementById('hover-image');
+
+      const pointTexts = [
+  '   1. Nemean Lion\n Location: Nemea\n Description: Hercules\'s first task was to kill the lion of Nemea. The lion possessed an invulnerable skin, and Hercules eventually strangled the lion with his own brute strength, then fashioned an armor from the lion\'s skin as his trademark.',
+  
+  '   2. Lernaean Hydra\n Location: Lerna Marsh\n Description: Hercules needs to kill a hydra-headed basilica, Hydra, and every time Hercules cuts off a head, a new one grows. With the help of his nephew Iolaus, he sealed the snake\'s severed head with fire, and finally succeeded in killing Hydra.',
+  
+  '   3. Ceryneian Hind\n Location: The Sacred Forest of Artemis\n Description: Hercules is asked to capture a sacred, gold-horned doe, the divine beast of the goddess Artemis. In order not to harm the deer, Hercules spent a year hunting it down, eventually capturing it alive and bringing it back to Mycenae.',
+  
+  '   4. Erymanthian Boar\n Location: Mount Erymanthos\n Description: Hercules needs to capture a huge boar. He drove the boar into heavy snow, trapped it, tied it up, and brought it back to Mycenae.',
+  
+  '   5. Augean Stables\n Location: Elis\n Description: Hercules\' task was to clean the cattle pens of King Augeas, which had not been cleaned for decades. Hercules skillfully directed the river into the cattle pens, using the current to clean the pens in a day.',
+  
+  '   6. Stymphalian Birds\n Location: Lake Stymphalia\n Description: Hercules was sent to exterminate the ogre birds that were wreaking havoc around Lake Stymphalia. These birds have copper beaks and metallic feathers and can shoot like arrows. Hercules startled the birds with castanets provided by the goddess Athena, and then shot them with bows and arrows.',
+  
+  '   7. Cretan Bull\n Location: Crete\n Description: Hercules needs to capture a sacred bull that was once the sacrifice of King Minos of Crete, but became a catastrophic beast when released. Hercules subdued the bull and took it back to Mycenae.',
+  
+  '   8. Mares of Diomedes\n Location: Thrace\n Description: Hercules was sent to capture the four man-eating horses of King Diomedes of Thrace. He tamed the horses by killing the king and feeding the king\'s body to them, and brought them back to Mycenae.',
+  
+  '   9. Belt of Hippolyta\n Location: Amazon\n Description: Hercules was asked to take her sacred belt from Hippolyta, queen of the Amazon. Although the Queen was initially willing to surrender the belt peacefully, the goddess Hera interfered, provoking the Amazons to fight. Hercules was eventually forced to fight them and take the belt.',
+  
+  '   10. Cattle of Geryon\n Location: Eutia\n Description: Hercules\' task was to seize his herd of gods from the three-headed giant Geryon. Hercules defeated the giants, the herders, and the two-headed dogs that guarded the herd, and succeeded in bringing the herd back.',
+  
+  '   11. Apples of the Hesperides\n Location: Roughly at the far western end of North Africa or the Mediterranean Sea\n Description: Hercules was asked to take the golden apple from the garden of Hesperides. The garden is guarded by the dragon Ladon. Hercules succeeded in obtaining the golden apple by working with the giant Atlas.',
+  
+  '   12. Cerberus of Hell\n Location: The Underworld\n Description: Hercules\' final task was to bring back Cerberus, the three-headed vicious dog, from the underworld. Hercules overpowered Cerberus without using any weapons, brought him back to the surface, showed him to Eurystheus, and sent him back to the underworld.'
+];
+
+      const pointImages = [
+        'image1.jpg', 'image2.jpg', 'image3.jpg', 'image4.jpg', 'image5.jpg',
+        'image6.jpg', 'image7.jpg', 'image8.jpg', 'image9.jpg', 'image10.jpg',
+        'image11.jpg', 'image12.jpg'
+      ];
+
+      canvas.addEventListener('mousemove', function (e) {
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        let isOverPoint = false;
+
+        for (let i = 0; i < points.length; i++) {
+          const dx = mouseX - points[i].x;
+          const dy = mouseY - points[i].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance <= 10) {
+            isOverPoint = true;
+            tooltip.style.display = 'block';
+            tooltip.style.left = e.clientX + 'px';
+            tooltip.style.top = e.clientY + 'px';
+            tooltip.innerHTML = pointTexts[i].replace(/\n/g, '<br>');
+            hoverImage.src = pointImages[i];
+            hoverImage.style.display = 'block';
+            hoverImage.style.left = (e.clientX  ) + 'px'; 
+            hoverImage.style.top = (e.clientY + tooltip.offsetHeight/2 ) + 'px'; 
+            break;
+          }
+        }
+
+        if (!isOverPoint) {
+          tooltip.style.display = 'none';
+          hoverImage.style.display = 'none';
+        }
+      });
+
+      canvas.addEventListener('mouseout', function () {
+        tooltip.style.display = 'none';
+        hoverImage.style.display = 'none';
+      });
+    }
+  </script>
+</body>
+
+</html>

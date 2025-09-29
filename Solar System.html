@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System</title>
+  <style>
+ body { 
+      background: url('universe.png') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0; 
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+canvas { 
+  background: url('universe.png') no-repeat center center fixed;
+  display: block; 
+}
+
+
+    /* 左上角标题样式 */
+    .header {
+      position: absolute;
+      top: 20px;
+      left: 50px;
+      text-align: left;
+      z-index: 10;
+    }
+    .title {
+      font-size: 1.8em;
+      margin: 0;
+    }
+    .subtitle {
+      font-size: 0.9em;
+      color: #ccc;
+      margin-top: 10px;
+    }
+  </style>
+  <!-- Include dat.gui library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+</head>
+<body>
+
+  <!-- 左上角标题和说明文字 -->
+  <div class="header">
+    <h1 class="title">Solar System</h1>
+    <p class="subtitle">Click on "Go to planet" on the right to jump to the corresponding celestial body </p>
+    <p class="subtitle">and learn about their relationship with ancient Greek mythological characters.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    var renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = true; 
+    controls.enablePan = true; 
+    controls.enableDamping = true; 
+    controls.dampingFactor = 0.25; 
+    controls.rotateSpeed = 0.35; 
+
+    var sunGeometry = new THREE.SphereBufferGeometry(8, 32, 32);
+    var sunTexture = new THREE.TextureLoader().load('./images/sun.jpg');
+    var sunMaterial = new THREE.MeshBasicMaterial({ map: sunTexture });
+    var sun = new THREE.Mesh(sunGeometry, sunMaterial);
+    scene.add(sun);
+
+    var planets = [];
+    var orbitPaths = [];
+
+    var planetData = [
+      { name: 'Mercury', radius: 0.5, distance: 10, rotationSpeed: 0.02, orbitalSpeed: 0.241, texture: './images/mercury.jpg' },
+      { name: 'Venus', radius: 1, distance: 15, rotationSpeed: 0.015, orbitalSpeed: 0.615, texture: './images/venus.jpg' },
+      { name: 'Earth', radius: 1.2, distance: 20, rotationSpeed: 0.01, orbitalSpeed: 1, texture: './images/earth.jpg' },
+      { name: 'Mars', radius: 0.8, distance: 25, rotationSpeed: 0.008, orbitalSpeed: 1.88, texture: './images/mars.jpg' },
+      { name: 'Jupiter', radius: 2, distance: 35, rotationSpeed: 0.005, orbitalSpeed: 11.86, texture: './images/jupiter.jpg' },
+      { name: 'Saturn', radius: 1.5, distance: 45, rotationSpeed: 0.004, orbitalSpeed: 29.46, texture: './images/saturn.jpg' },
+      { name: 'Uranus', radius: 1.2, distance: 55, rotationSpeed: 0.003, orbitalSpeed: 84.01, texture: './images/uranus.jpg' },
+      { name: 'Neptune', radius: 1.1, distance: 65, rotationSpeed: 0.002, orbitalSpeed: 164.8, texture: './images/neptune.jpg' }
+    ];
+
+    var loader = new THREE.TextureLoader();
+    var gui = new dat.GUI(); 
+
+    planetData.forEach(function(data) {
+      var orbitPath = new THREE.Line(
+        new THREE.CircleGeometry(data.distance, 64),
+        new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2 })
+      );
+      orbitPath.rotation.x = -Math.PI / 2; 
+      scene.add(orbitPath);
+      orbitPaths.push(orbitPath);
+
+      loader.load(data.texture, function(texture) {
+        var geometry = new THREE.SphereBufferGeometry(data.radius, 32, 32);
+        var material = new THREE.MeshBasicMaterial({ map: texture });
+        var planet = new THREE.Mesh(geometry, material);
+        planet.name = data.name; 
+        planet.distance = data.distance;
+        planet.rotationSpeed = data.rotationSpeed;
+        planet.orbitalSpeed = data.orbitalSpeed;
+        planets.push(planet);
+        scene.add(planet);
+      });
+    });
+
+    camera.position.z = 100;
+
+    function animatePlanets() {
+      planets.forEach(function(planet) {
+        var angle = planet.orbitalSpeed * Date.now() * 0.001;
+        planet.rotation.y += planet.rotationSpeed;
+        planet.position.x = planet.distance * Math.cos(angle);
+        planet.position.z = planet.distance * Math.sin(angle);
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update(); 
+      sun.rotation.y += 0.001;
+      animatePlanets();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // GUI control for adjusting orbital speeds
+function setupGUI() {
+  var guiControls = new function() {
+    this.OrbitalSpeedMultiplier = 1;
+  };
+
+  var guiFolder = gui.addFolder('Orbital Speed Control');
+  guiFolder.add(guiControls, 'OrbitalSpeedMultiplier', 0, 2).onChange(function(value) {
+    planets.forEach(function(planet) {
+      planet.orbitalSpeed = planetData.find(p => p.name === planet.name).orbitalSpeed * value;
+    });
+  });
+
+  // Make the "Orbital Speed Control" folder title smaller and set the width to auto
+  guiFolder.domElement.querySelector('.title').style.fontSize = '12px';
+  guiFolder.domElement.style.width = 'auto'; // Allow the folder to grow based on content
+  
+  guiFolder.open();
+
+  // Add links for planets
+  var links = {
+    'Sun - Apollo - Apollo': function() { window.location.href = "0sun.html"; },
+    'Mercury - Hermes - Mercury': function() { window.location.href = "1mercury.html"; },
+    'Venus - Aphrodite - Venus': function() { window.location.href = "2venus.html"; },
+    'Earth': function() { window.location.href = "3earth.html"; },
+    'Mars - Ares - Mars': function() { window.location.href = "4mars.html"; },
+    'Jupiter - Zeus - Jupiter': function() { window.location.href = "5jupiter.html"; },
+    'Saturn - Cronus - Saturn': function() { window.location.href = "6saturn.html"; },
+    'Uranus - Uranus - Caelus': function() { window.location.href = "7uranus.html"; },
+    'Neptune - Poseidon - Neptune': function() { window.location.href = "8neptune.html"; }
+  };
+
+  var guiNavigation = gui.addFolder('Go To Planet');
+  
+  // Make the "Go To Planet" folder title smaller and set width to auto
+  guiNavigation.domElement.querySelector('.title').style.fontSize = '12px';
+  guiNavigation.domElement.style.width = 'auto'; // Allow the folder to grow based on content
+
+  // Add links as GUI buttons and ensure buttons expand as necessary
+  for (var planet in links) {
+    var button = guiNavigation.add(links, planet);
+    button.name(planet); // Ensure the full name is shown
+    button.domElement.style.width = '250px'; // Set a fixed width for buttons to prevent truncation
+  }
+
+  guiNavigation.open();
+}
+
+
+    setupGUI();
+  </script>
+</body>
+</html>

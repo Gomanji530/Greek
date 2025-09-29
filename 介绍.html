@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brief introduction of Ancient Greek Mythologies</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('介绍背景.png'); 
+            background-size: cover; 
+            background-position: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        header h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 3em;
+            color: white;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        section {
+            padding: 30px;
+            background-color: rgba(243, 229, 189, 0.7);
+            border-radius: 20px;
+            margin: 20px;
+            flex-grow: 1;
+        }
+
+        nav {
+            position: relative;
+            width: 100%;
+        }
+
+        #home-icon, #primordial-gods-icon {
+            position: fixed;
+            bottom: 20px;
+            text-decoration: none;
+        }
+
+        #home-icon {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #primordial-gods-icon {
+            right: 30px;
+        }
+
+        #home-icon img, #primordial-gods-icon img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: 2px solid #d6cdbe;
+        }
+
+        svg {
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* AI 聊天框 */
+        #chat-container {
+            position: fixed;
+            bottom: 230px;
+            right: 620px;
+            width: 320px;
+            height: 100px;
+            background: rgba(199, 198, 184, 0.9);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #chat-box {
+            height: 60px;
+            overflow-y: auto;
+            padding: 5px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        #user-input {
+            width: 70%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 25%;
+            padding: 5px;
+            background-color: gold;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .user-message {
+            text-align: right;
+            color: rgb(201, 113, 218);
+        }
+
+        .bot-message {
+            text-align: left;
+            color: rgb(122, 163, 228);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Brief introduction of Ancient Greek Mythologies</h1>
+    </header>
+
+    <section>
+        <p>This website presents a comprehensive exploration of ancient Greek mythology, structured around a timeline divided into seven key periods. Each chapter utilizes cutting-edge visualization techniques—ranging from knowledge graphs and large language model text analysis to timeline visualizations, and immersive technologies such as UE (Unreal Engine). These tools help narrate the mythological stories in a dynamic and engaging way. Our goal is to enhance the study and understanding of ancient Greek mythology within the digital humanities field, providing a modern approach to the popularization of these timeless tales.</p>
+
+        <!-- 时间线可视化 -->
+        <svg width="900" height="300"></svg>
+    </section>
+
+    <nav>
+        <a id="primordial-gods-icon" href="原始神.html">
+            <img src="primordial-gods-icon.png" alt="Next">
+        </a>
+        <a id="home-icon" href="首页.html">
+            <img src="home-icon.png" alt="Home">
+        </a>
+    </nav>
+
+    <!-- AI 交互 -->
+    <div id="chat-container">
+        <div id="chat-box"></div>
+        <input type="text" id="user-input" placeholder="Ask about Greek mythology...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script>
+        // 时间线数据
+        const timelineData = [
+            { event: "Origin of the Primordial Gods", span: 0 },
+            { event: "The Rise of the Olympian Gods", span: 2 },
+            { event: "Early Mythological Stories", span: 1 },
+            { event: "The Age of Heroes", span: 1.5 },
+            { event: "The Trojan War", span: 2 },
+            { event: "Mythological Continuation", span: 2 },
+            { event: "End of the Mythological Era", span: 3 }
+        ];
+
+        const svg = d3.select("svg");
+        const width = +svg.attr("width");
+        const height = +svg.attr("height");
+
+        const sCurve = d3.line()
+            .x((d, i) => {
+                const totalPoints = timelineData.length;
+                const t = i / (totalPoints - 1);
+                return t * (width - 200) + 100;
+            })
+            .y((d, i) => {
+                const totalPoints = timelineData.length;
+                const t = i / (totalPoints - 1);
+                return height / 2 + Math.sin(t * Math.PI * 2) * 100;
+            })
+            .curve(d3.curveNatural);
+
+        svg.append("path")
+            .datum(timelineData)
+            .attr("fill", "none")
+            .attr("stroke", "gold")
+            .attr("stroke-width", 3)
+            .attr("d", sCurve);
+
+        svg.selectAll("circle")
+            .data(timelineData)
+            .enter()
+            .append("circle")
+            .attr("cx", (d, i) => {
+                const totalPoints = timelineData.length;
+                const t = i / (totalPoints - 1);
+                return t * (width - 200) + 100;
+            })
+            .attr("cy", (d, i) => {
+                const totalPoints = timelineData.length;
+                const t = i / (totalPoints - 1);
+                return height / 2 + Math.sin(t * Math.PI * 2) * 100;
+            })
+            .attr("r", 6)
+            .attr("fill", "gold")
+            .attr("stroke", "black")
+            .attr("stroke-width", 2);
+
+        svg.selectAll(".timeline-label")
+            .data(timelineData)
+            .enter()
+            .append("text")
+            .attr("class", "timeline-label")
+            .attr("x", (d, i) => (i / (timelineData.length - 1)) * (width - 200) + 100)
+            .attr("y", (d, i) => (height / 2 + Math.sin((i / (timelineData.length - 1)) * Math.PI * 2) * 100) + (i % 2 === 0 ? -20 : 20))
+            .attr("text-anchor", "middle")
+            .attr("class", "timeline-label")
+    .attr("fill", "#D2B48C")  
+    .attr("stroke", "black")  
+    .attr("stroke-width", 1)  
+    .attr("paint-order", "stroke")  
+            .text(d => d.event);
+
+
+        // 获取 Access Token
+        async function getAccessToken() {
+            const apiKey = "bce-v3/ALTAK-6v7luPchCE3gaNvUY3Huy/eb3fd2e1967f6c5947412489926a95a52a218b1e";  // 你的 API Key
+            const secretKey = "5a8fc144849b47b1ac3e90e3de8d1b90";  // 你的 Secret Key
+
+            const response = await fetch(`https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=${apiKey}&client_secret=${secretKey}`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+            return data.access_token;  // 获取 access_token
+        }
+
+        // 发送消息并接收 AI 回复
+        async function sendMessage() {
+            const userInput = document.getElementById("user-input").value;
+            if (!userInput) return;
+
+            const chatBox = document.getElementById("chat-box");
+            chatBox.innerHTML += `<p class="user-message"><strong>You:</strong> ${userInput}</p>`;
+
+            // 获取 Access Token
+            const accessToken = await getAccessToken();
+
+            // 调用文心一言 API
+            const response = await fetch(`https://aip.baidubce.com/rpc/2.0/ai_custom/v1/chat/completions?access_token=${accessToken}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: "ernie-4.0",  // 使用文心一言的模型
+                    messages: [
+                        { role: "system", content: "You are an expert in Greek mythology." },
+                        { role: "user", content: userInput }
+                    ]
+                })
+            });
+
+            const data = await response.json();
+            if (data.result) {
+                chatBox.innerHTML += `<p class="bot-message"><strong>Bot:</strong> ${data.result}</p>`;
+            } else {
+                chatBox.innerHTML += `<p class="bot-message"><strong>Bot:</strong> Error retrieving response.</p>`;
+            }
+
+            document.getElementById("user-input").value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
+
+
+cd D:\gomanji\FYP\Greek\three_greek
+npx vite

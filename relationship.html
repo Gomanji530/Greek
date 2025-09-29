@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greek Mythology Figures Relationship Knowledge Graph</title>
+    <style>
+        body {
+            background-image: url('关系背景.png'); /* 设置背景图片 */
+            background-size: cover; /* 使背景图片覆盖整个页面 */
+            background-position: center;
+            font-family: Arial, sans-serif;
+            background-color: #faf0cd;
+        }
+
+        svg {
+            width: 100%;
+            height: 100vh;
+            display: block; /* 使SVG充满整个屏幕 */
+        }
+
+        .node circle {
+            fill: lightblue;
+            stroke: #333;
+            stroke-width: 1.5px;
+            transition: r 0.3s ease; /* 动态改变节点半径的过渡效果 */
+        }
+
+        .node image {
+            clip-path: circle(20px at 20px 20px); /* 使用圆形剪裁图片 */
+            transition: transform 0.3s ease; /* 动态改变图片大小的过渡效果 */
+        }
+
+        .node text {
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        .link {
+            stroke: #999;
+            stroke-opacity: 0.6;
+            stroke-width: 2px;
+        }
+        .link-label {
+            font-size: 8px; /* 缩小链接标签的字体 */
+            fill: #555;
+        }
+        .bold-text {
+            font-weight: bold; /* 名字加粗 */
+        }
+
+        .nickname-background {
+            fill: lightgray;
+            opacity: 0.7;
+        }
+
+        .nickname-text {
+            fill: black;
+            font-size: 12px;
+        }
+        .highlighted-node {
+    stroke: black;
+    stroke-width: 3px;
+}
+
+.highlighted-link {
+    stroke: black;
+    stroke-width: 3px;
+}
+.title {
+    font-family: 'Cinzel', serif; /* 经典古希腊风格字体 */
+    font-size: 2rem; /* 加大字体 */
+    color: rgb(148, 110, 8); /* 典雅的金色 */
+    text-align: center; /* 文字居中 */
+    margin-top: 18px; /* 适当调整上边距 */
+}
+.legend {
+    position: fixed;
+    top: 40px;
+    left: 20px;
+    font-size: 1rem;
+    color: rgb(117, 117, 117);
+}
+
+.legend p {
+    margin: 5px 0; /* 添加上下间距，防止重叠 */
+}
+
+    </style>
+</head>
+<body>
+    <h2 class="title">Greek Mythology Figures Relationship Knowledge Graph</h2>
+    <div class="legend">
+        <p style="color: yellow;">Primitive God - Yellow</p>
+        <p style="color: rgb(255, 153, 0);">Twelve Titans - Orange</p>
+        <p style="color: rgb(255, 68, 0);">Twelve Olympians - Red</p>
+        <p style="color: rgb(230, 163, 195);">Ordinary God - Pink</p>
+    </div>
+    
+    <svg></svg>
+
+    <!-- 引入 D3.js 库 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- 引入 dat.GUI 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.9/dat.gui.min.js"></script>
+
+    <script>
+                // 定义力导向图的默认参数
+                const settings = {
+            chargeStrength: -300,
+            linkDistance: 150,
+            collisionRadius: 50
+        };
+        // 定义节点数据
+        const nodes = [
+            { id: 0, name: "Chaos", chinesename: "卡俄斯", nickname: "God of Chaos", group: "原始神" },
+            { id: 1, name: "Gaia", chinesename: "盖亚", nickname: "Mother Earth", group: "原始神" },
+            { id: 2, name: "Uranus", chinesename: "乌拉诺斯", nickname: "God of the Sky", group: "原始神" },
+            { id: 3, name: "Cronus", chinesename: "克罗诺斯", nickname: "King of the Titans", group: "十二泰坦" },
+            { id: 4, name: "Rhea", chinesename: "瑞亚", nickname: "Goddess of Time", group: "十二泰坦" },
+            { id: 5, name: "Okeanos", chinesename: "俄刻阿诺斯", nickname: "God of the Ocean", group: "十二泰坦" },
+            { id: 6, name: "Themis", chinesename: "忒弥斯", nickname: "Goddess of Law and Justice", group: "十二泰坦" },
+            { id: 7, name: "Hyperion", chinesename: "许珀里翁", nickname: "God of Watchfulness", group: "十二泰坦" },
+            { id: 8, name: "Crius", chinesename: "克里奥斯", nickname: "God of Heavenly Constellations", group: "十二泰坦" },
+            { id: 9, name: "Coeus", chinesename: "科俄斯", nickname: "God of the Sky and Intelligence", group: "十二泰坦" },
+            { id: 10, name: "Iapetus", chinesename: "伊阿布托斯", nickname: "Father of Humanity", group: "十二泰坦" },
+            { id: 11, name: "Tethys", chinesename: "泰西斯", nickname: "Goddess of the Ocean", group: "十二泰坦" },
+            { id: 12, name: "Theia", chinesename: "忒亚", nickname: "Goddess of Light", group: "十二泰坦" },
+            { id: 13, name: "Mnemosyne", chinesename: "摩涅莫绪涅", nickname: "Goddess of Memory", group: "十二泰坦" },
+            { id: 14, name: "Phoebe", chinesename: "福柏", nickname: "Goddess of Prophecy", group: "十二泰坦" },
+            { id: 15, name: "Aphrodite", chinesename: "阿弗洛狄特", nickname: "Goddess of Love and Beauty", group: "奥林匹斯十二主神", image: "阿弗洛狄特.jpg" },
+            { id: 16, name: "Helios", chinesename: "赫利俄斯", nickname: "God of the Sun", group: "普通神" },
+            { id: 17, name: "Selene", chinesename: "塞涅勒", nickname: "Goddess of the Moon", group: "普通神" },
+            { id: 18, name: "Eos", chinesename: "厄俄斯", nickname: "Goddess of the Dawn", group: "普通神" },
+            { id: 19, name: "Leto", chinesename: "勒托", nickname: "Goddess of Motherhood", group: "普通神" },
+            { id: 20, name: "Prometheus", chinesename: "普罗米修斯", nickname: "God of Forethought", group: "普通神" },
+            { id: 21, name: "Epimetheus", chinesename: "埃庇米修斯", nickname: "God of Afterthought", group: "普通神" },
+            { id: 22, name: "Atlas", chinesename: "阿忒拉斯", nickname: "Bearer of the Heavens", group: "普通神" },
+            { id: 23, name: "Pleione", chinesename: "普勒俄涅", nickname: "Nymph Goddess", group: "普通神" },
+            { id: 24, name: "Metis", chinesename: "墨提斯", nickname: "Goddess of Wisdom and Good Counsel", group: "普通神" },
+            { id: 25, name: "Maia", chinesename: "迈亚", nickname: "Goddess of Rain and Wind", group: "普通神" },
+            { id: 26, name: "Hades", chinesename: "哈迪斯", nickname: "God of the Underworld", group: "普通神" },
+            { id: 27, name: "Poseidon", chinesename: "波塞冬", nickname: "God of the Sea", group: "奥林匹斯十二主神", image: "波塞冬.jpg"},
+            { id: 28, name: "Zeus", chinesename: "宙斯", nickname: "King of the Gods", group: "奥林匹斯十二主神", image: "宙斯.jpg" },
+            { id: 29, name: "Hera", chinesename: "赫拉", nickname: "Queen of the Gods", group: "奥林匹斯十二主神", image: "赫拉.jpg" },
+            { id: 30, name: "Demeter", chinesename: "德墨忒尔", nickname: "Goddess of Agriculture", group: "奥林匹斯十二主神", image: "德墨忒尔.jpg" },
+            { id: 31, name: "Hestia", chinesename: "赫斯提亚", nickname: "Goddess of Hearth and Home", group: "普通神" },
+            { id: 32, name: "Semele", chinesename: "塞墨勒", nickname: "Daughter of Heroes", group: "普通神" },
+            { id: 33, name: "Dionysos", chinesename: "狄奥尼索斯", nickname: "God of Wine", group: "奥林匹斯十二主神", image: "狄奥尼索斯.jpg" },
+            { id: 34, name: "Apollo", chinesename: "阿波罗", nickname: "God of the Sun", group: "奥林匹斯十二主神", image: "阿波罗.jpg" },
+            { id: 35, name: "Artemis", chinesename: "阿耳忒弥斯", nickname: "Goddess of the Hunt", group: "奥林匹斯十二主神" , image: "阿尔忒弥斯.jpg"},
+            { id: 36, name: "Ares", chinesename: "阿瑞斯", nickname: "God of War", group: "奥林匹斯十二主神", image: "阿瑞斯.jpg" },
+            { id: 37, name: "Hephaestus", chinesename: "赫菲斯托斯", nickname: "God of Fire", group: "奥林匹斯十二主神", image: "赫菲斯托斯.jpg" },
+            { id: 38, name: "Hermes", chinesename: "赫尔墨斯", nickname: "Messenger of the Gods", group: "奥林匹斯十二主神" , image: "赫尔墨斯.jpg"},
+            { id: 39, name: "Athena", chinesename: "雅典娜", nickname: "Goddess of Wisdom", group: "奥林匹斯十二主神", image: "雅典娜.jpg" },
+            { id: 40, name: "Eros", chinesename: "厄洛斯", nickname: "God of Love", group: "原始神" },
+            { id: 41, name: "Tartarus", chinesename: "塔尔塔洛斯", nickname: "God of the Abyss", group: "原始神" },
+            { id: 42, name: "Erebus", chinesename: "厄瑞玻斯", nickname: "God of Darkness", group: "原始神" },
+            { id: 43, name: "Nyx", chinesename: "倪克斯", nickname: "Goddess of Night", group: "原始神" }
+        ];
+
+        // 定义关系数据
+        const links = [
+    { source: 1, target: 0, relationship: "DAUGHTER_OF" }, // Gaia -> Chaos
+
+    // Uranus -> Children
+    { source: 3, target: 2, relationship: "SON_OF" }, // Cronus -> Uranus
+    { source: 4, target: 2, relationship: "DAUGHTER_OF" }, // Rhea -> Uranus
+    { source: 5, target: 2, relationship: "SON_OF" }, // Okeanos -> Uranus
+    { source: 6, target: 2, relationship: "DAUGHTER_OF" }, // Themis -> Uranus
+    { source: 7, target: 2, relationship: "SON_OF" }, // Hyperion -> Uranus
+    { source: 8, target: 2, relationship: "SON_OF" }, // Crius -> Uranus
+    { source: 9, target: 2, relationship: "SON_OF" }, // Coeus -> Uranus
+    { source: 10, target: 2, relationship: "SON_OF" }, // Iapetus -> Uranus
+    { source: 11, target: 2, relationship: "DAUGHTER_OF" }, // Tethys -> Uranus
+    { source: 12, target: 2, relationship: "DAUGHTER_OF" }, // Theia -> Uranus
+    { source: 13, target: 2, relationship: "DAUGHTER_OF" }, // Mnemosyne -> Uranus
+    { source: 14, target: 2, relationship: "DAUGHTER_OF" }, // Phoebe -> Uranus
+
+    // Gaia -> Children
+    { source: 3, target: 1, relationship: "SON_OF" }, // Cronus -> Gaia
+    { source: 4, target: 1, relationship: "DAUGHTER_OF" }, // Rhea -> Gaia
+    { source: 5, target: 1, relationship: "SON_OF" }, // Okeanos -> Gaia
+    { source: 6, target: 1, relationship: "DAUGHTER_OF" }, // Themis -> Gaia
+    { source: 7, target: 1, relationship: "SON_OF" }, // Hyperion -> Gaia
+    { source: 8, target: 1, relationship: "SON_OF" }, // Crius -> Gaia
+    { source: 9, target: 1, relationship: "SON_OF" }, // Coeus -> Gaia
+    { source: 10, target: 1, relationship: "SON_OF" }, // Iapetus -> Gaia
+    { source: 11, target: 1, relationship: "DAUGHTER_OF" }, // Tethys -> Gaia
+    { source: 12, target: 1, relationship: "DAUGHTER_OF" }, // Theia -> Gaia
+    { source: 13, target: 1, relationship: "DAUGHTER_OF" }, // Mnemosyne -> Gaia
+    { source: 14, target: 1, relationship: "DAUGHTER_OF" }, // Phoebe -> Gaia
+
+    // Uranus 和 Gaia 的关系
+    { source: 2, target: 1, relationship: "MATCH" }, // Uranus -> Gaia
+    { source: 1, target: 2, relationship: "MATCH" }, // Gaia -> Uranus
+
+    // 十二泰坦之间的关系
+    { source: 7, target: 12, relationship: "MATCH" }, // Hyperion -> Theia
+    { source: 12, target: 7, relationship: "MATCH" }, // Theia -> Hyperion
+    { source: 9, target: 14, relationship: "MATCH" }, // Coeus -> Phoebe
+    { source: 14, target: 9, relationship: "MATCH" }, // Phoebe -> Coeus
+    { source: 3, target: 4, relationship: "MATCH" }, // Cronus -> Rhea
+    { source: 4, target: 3, relationship: "MATCH" }, // Rhea -> Cronus
+    { source: 5, target: 6, relationship: "MATCH" }, // Okeanos -> Themis
+    { source: 6, target: 5, relationship: "MATCH" }, // Themis -> Okeanos
+
+    // Uranus 和 Aphrodite 之间的关系
+    { source: 15, target: 2, relationship: "DAUGHTER_OF" }, // Aphrodite -> Uranus
+
+    // Hyperion 和 Theia 以及他们子女的关系
+    { source: 16, target: 7, relationship: "SON_OF" }, // Helios -> Hyperion
+    { source: 16, target: 12, relationship: "SON_OF" }, // Helios -> Theia
+    { source: 17, target: 7, relationship: "DAUGHTER_OF" }, // Selene -> Hyperion
+    { source: 17, target: 12, relationship: "DAUGHTER_OF" }, // Selene -> Theia
+    { source: 18, target: 7, relationship: "DAUGHTER_OF" }, // Eos -> Hyperion
+    { source: 18, target: 12, relationship: "DAUGHTER_OF" }, // Eos -> Theia
+
+    // Leto 与 Coeus 和 Phoebe 的关系
+    { source: 19, target: 9, relationship: "DAUGHTER_OF" }, // Leto -> Coeus
+    { source: 19, target: 14, relationship: "DAUGHTER_OF" }, // Leto -> Phoebe
+
+    // Prometheus, Epimetheus, Atlas 与 Iapetus 的关系
+    { source: 20, target: 10, relationship: "SON_OF" }, // Prometheus -> Iapetus
+    { source: 21, target: 10, relationship: "SON_OF" }, // Epimetheus -> Iapetus
+    { source: 22, target: 10, relationship: "SON_OF" }, // Atlas -> Iapetus
+
+    // Pleione 和 Metis 与 Okeanos 和 Themis 的关系
+    { source: 23, target: 5, relationship: "DAUGHTER_OF" }, // Pleione -> Okeanos
+    { source: 24, target: 5, relationship: "DAUGHTER_OF" }, // Metis -> Okeanos
+    { source: 23, target: 6, relationship: "DAUGHTER_OF" }, // Pleione -> Themis
+    { source: 24, target: 6, relationship: "DAUGHTER_OF" }, // Metis -> Themis
+
+    // Maia 与 Atlas 和 Pleione 的关系
+    { source: 25, target: 22, relationship: "DAUGHTER_OF" }, // Maia -> Atlas
+    { source: 25, target: 23, relationship: "DAUGHTER_OF" }, // Maia -> Pleione
+
+    // Hades, Poseidon, Zeus, Hera, Demeter, Hestia 与 Cronus 和 Rhea 的关系
+    { source: 26, target: 3, relationship: "SON_OF" }, // Hades -> Cronus
+    { source: 27, target: 3, relationship: "SON_OF" }, // Poseidon -> Cronus
+    { source: 28, target: 3, relationship: "SON_OF" }, // Zeus -> Cronus
+    { source: 29, target: 3, relationship: "DAUGHTER_OF" }, // Hera -> Cronus
+    { source: 30, target: 3, relationship: "DAUGHTER_OF" }, // Demeter -> Cronus
+    { source: 31, target: 3, relationship: "DAUGHTER_OF" }, // Hestia -> Cronus
+    { source: 26, target: 4, relationship: "SON_OF" }, // Hades -> Rhea
+    { source: 27, target: 4, relationship: "SON_OF" }, // Poseidon -> Rhea
+    { source: 28, target: 4, relationship: "SON_OF" }, // Zeus -> Rhea
+    { source: 29, target: 4, relationship: "DAUGHTER_OF" }, // Hera -> Rhea
+    { source: 30, target: 4, relationship: "DAUGHTER_OF" }, // Demeter -> Rhea
+    { source: 31, target: 4, relationship: "DAUGHTER_OF" }, // Hestia -> Rhea
+
+ 
+// Semele 与 Zeus 的配偶关系，以及 Dionysos 的亲子关系
+{ source: 32, target: 28, relationship: "MATCH" }, // Semele -> Zeus
+    { source: 28, target: 32, relationship: "MATCH" }, // Zeus -> Semele
+    { source: 33, target: 32, relationship: "SON_OF" }, // Dionysos -> Semele
+    { source: 33, target: 28, relationship: "SON_OF" }, // Dionysos -> Zeus
+
+    // Apollo 和 Artemis 与 Zeus 和 Leto 的关系
+    { source: 34, target: 19, relationship: "SON_OF" }, // Apollo -> Leto
+    { source: 34, target: 28, relationship: "SON_OF" }, // Apollo -> Zeus
+    { source: 35, target: 19, relationship: "DAUGHTER_OF" }, // Artemis -> Leto
+    { source: 35, target: 28, relationship: "DAUGHTER_OF" }, // Artemis -> Zeus
+
+    // Ares 和 Hephaestus 与 Zeus 和 Hera 的关系
+    { source: 36, target: 28, relationship: "SON_OF" }, // Ares -> Zeus
+    { source: 36, target: 29, relationship: "SON_OF" }, // Ares -> Hera
+    { source: 37, target: 28, relationship: "SON_OF" }, // Hephaestus -> Zeus
+    { source: 37, target: 29, relationship: "SON_OF" }, // Hephaestus -> Hera
+
+    // Hermes 与 Zeus 和 Maia 的关系
+    { source: 38, target: 28, relationship: "SON_OF" }, // Hermes -> Zeus
+    { source: 38, target: 25, relationship: "SON_OF" }, // Hermes -> Maia
+
+    // Athena 与 Zeus 和 Metis 的关系
+    { source: 39, target: 28, relationship: "DAUGHTER_OF" }, // Athena -> Zeus
+    { source: 39, target: 24, relationship: "DAUGHTER_OF" }, // Athena -> Metis
+
+    //四个原始神与chaos
+    { source: 40, target: 0, relationship: "SON_OF" }, // Hades -> Rhea
+    { source: 41, target: 0, relationship: "SON_OF" }, // Poseidon -> Rhea
+    { source: 42, target: 0, relationship: "SON_OF" }, // Zeus -> Rhea
+    { source: 43, target: 0, relationship: "DAUGHTER_OF" }, // Hera -> Rhea
+
+ // 创建“match”关系
+ { source: 19, target: 28, relationship: "MATCH" }, // Leto -> Zeus
+    { source: 28, target: 19, relationship: "MATCH" }, // Zeus -> Leto
+
+    // 创建“match”关系
+    { source: 29, target: 28, relationship: "MATCH" }, // Hera -> Zeus
+    { source: 28, target: 29, relationship: "MATCH" }, // Zeus -> Hera
+
+    // 创建“match”关系
+    { source: 25, target: 28, relationship: "MATCH" }, // Maia -> Zeus
+    { source: 28, target: 25, relationship: "MATCH" }, // Zeus -> Maia
+
+    // 创建“match”关系
+    { source: 24, target: 28, relationship: "MATCH" }, // Metis -> Zeus
+    { source: 28, target: 24, relationship: "MATCH" }  // Zeus -> Metis
+    ]
+
+        
+        // 设置SVG宽高
+        const svg = d3.select("svg");
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        // 禁用鼠标滚轮缩放，只允许拖动
+        const zoom = d3.zoom()
+            .scaleExtent([1, 1]) // 禁止缩放
+            .on("zoom", event => {
+                svg.attr("transform", event.transform);
+            });
+
+        svg.call(zoom);
+   
+
+ // 设置力导向图布局
+ let simulation = d3.forceSimulation(nodes)
+            .force("link", d3.forceLink(links).id(d => d.id).distance(settings.linkDistance))
+            .force("charge", d3.forceManyBody().strength(settings.chargeStrength))
+            .force("center", d3.forceCenter(width / 2, height / 2))
+            .force("collision", d3.forceCollide().radius(settings.collisionRadius))
+            .on("tick", ticked);
+
+        // 调整力导向图的参数
+        function updateForces() {
+            simulation
+                .force("link").distance(settings.linkDistance);
+            simulation
+                .force("charge").strength(settings.chargeStrength);
+            simulation
+                .force("collision").radius(settings.collisionRadius);
+
+            // 重启模拟器以应用新设置
+            simulation.alpha(1).restart();
+        }
+         // 使用dat.GUI来创建一个调节条
+         const gui = new dat.GUI();
+        gui.add(settings, 'chargeStrength', -1000, 0).onChange(updateForces);
+        gui.add(settings, 'linkDistance', 50, 300).onChange(updateForces);
+        gui.add(settings, 'collisionRadius', 10, 100).onChange(updateForces);
+
+             // 防止节点移出显示框外
+        function boundPosition(node) {
+            node.x = Math.max(100, Math.min(width - 100, node.x));
+            node.y = Math.max(100, Math.min(height - 100, node.y));
+        }
+
+    
+        // 在连线上显示关系标签
+const linkText = svg.append("g")
+    .attr("class", "link-text")
+    .selectAll("text")
+    .data(links)
+    .enter().append("text")
+    .attr("class", "link-label")
+    .text(d => d.relationship);
+
+    // 添加链接线条
+const link = svg.append("g")
+    .attr("class", "links")
+    .selectAll("line")
+    .data(links)
+    .enter().append("line")
+    .attr("class", "link")
+    .style("stroke", d => {
+        if (d.relationship === "DAUGHTER_OF") return "pink";
+        if (d.relationship === "SON_OF") return "lightblue";
+        if (d.relationship === "MATCH") return "lightpurple";
+        return "#999";
+    });
+
+  // 添加节点
+  const node = svg.append("g")
+            .attr("class", "nodes")
+            .selectAll("g")
+            .data(nodes)
+            .enter().append("g")
+            .attr("class", "node")
+            .call(d3.drag()
+                .on("start", dragstarted)
+                .on("drag", dragged)
+                .on("end", dragended))
+            .on("mouseover", function(event, d) {
+                // 鼠标悬停时放大节点（包括圆圈和图片）
+                d3.select(this).select("circle").transition().duration(300).attr("r", d.group === "奥林匹斯十二主神" ? 35 : 25);
+                d3.select(this).select("image").transition().duration(300)
+                .attr("width", d.group === "奥林匹斯十二主神" ? 100 : 70)
+                    .attr("height", d.group === "奥林匹斯十二主神" ? 100 : 70)
+        
+  
+                // 显示nickname的背景框和文字
+                const textWidth = d.nickname.length * 7;
+                d3.select(this).append("rect")
+                    .attr("class", "nickname-background")
+                    .attr("width", textWidth)
+                    .attr("height", 20)
+                    .attr("x", -textWidth / 2 )
+                    .attr("y", 30)
+                    .attr("rx", 5) // 圆角矩形
+                    .attr("ry", 5);
+
+                d3.select(this).append("text")
+                    .attr("class", "nickname-text")
+                    .attr("dy", 40)
+                    .attr("dx", -textWidth / 2 + 10)
+                    .text(d.nickname);
+            })
+            .on("mouseout", function() {
+                // 鼠标移开时恢复原样
+                d3.select(this).select("circle").transition().duration(300).attr("r", d => d.group === "奥林匹斯十二主神" ? 25 : 20);
+                d3.select(this).select("image").transition().duration(300)
+                    .attr("width", 60)
+                    .attr("height", 60)
+                    .attr("x", -20)
+                    .attr("y", -20);
+
+                // 隐藏nickname
+                d3.select(this).select("rect.nickname-background").remove();
+                d3.select(this).select("text.nickname-text").remove();
+            })
+            .on("click", function(event, d) {
+                console.log("Node clicked:", d); // 调试，确保点击事件工作
+                highlightNodeAndLinks(d);  // 点击节点后高亮
+            });
+
+ 
+
+        // 为每个节点添加圆圈，设置不同群体的颜色
+        node.append("circle")
+            .attr("r", d => d.group === "奥林匹斯十二主神" ? 25 : 20) // 十二主神节点稍大
+            .style("fill", d => {
+                if (d.group === "原始神") return "yellow";
+                if (d.group === "十二泰坦") return "orange";
+                if (d.group === "奥林匹斯十二主神") return "red";
+                return "pink"; // 普通神
+            });
+
+        // 为每个节点添加图片
+        node.append("image")
+            .attr("xlink:href", d => d.image)  // 使用节点数据中的 image 路径
+            .attr("x", -20)  // 图片的 x 位置
+            .attr("y", -20)  // 图片的 y 位置
+            .attr("width", 40)  // 图片的宽度
+            .attr("height", 40);  // 图片的高度
+
+        // 为每个节点添加英文名字标签，并加粗
+        node.append("text")
+            .attr("dy", -25)
+            .attr("dx", -20)
+            .attr("class", "bold-text")  // 加粗
+            .text(d => d.name);
+
+            function ticked() {
+            link
+                .attr("x1", d => d.source.x)
+                .attr("y1", d => d.source.y)
+                .attr("x2", d => d.target.x)
+                .attr("y2", d => d.target.y);
+
+            node
+                .attr("transform", d => `translate(${d.x},${d.y})`);
+        }
+        
+        function highlightNodeAndLinks(clickedNode) {
+    // 重置所有节点和链接的高亮样式
+    d3.selectAll(".node circle").classed("highlighted-node", false);
+    d3.selectAll(".link").classed("highlighted-link", false);
+
+    // 获取所有与当前节点相关的节点ID（包括当前节点）
+    let connectedNodeIds = new Set();
+    connectedNodeIds.add(clickedNode.id);
+
+    // 高亮与当前节点相连的所有链接，并收集相关节点的ID
+    d3.selectAll(".link")
+        .filter(l => l.source.id === clickedNode.id || l.target.id === clickedNode.id)
+        .classed("highlighted-link", true)
+        .each(function(d) {
+            connectedNodeIds.add(d.source.id);
+            connectedNodeIds.add(d.target.id);
+        });
+
+    // 高亮所有相关的节点（包括点击的节点和相连的节点）
+    d3.selectAll(".node")
+        .filter(d => connectedNodeIds.has(d.id))
+        .select("circle")
+        .classed("highlighted-node", true);
+}
+
+
+
+// 更新节点和链接的位置，包括关系标签的位置
+function ticked() {
+    link
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+
+    node
+        .attr("transform", d => `translate(${d.x},${d.y})`);
+
+
+    // 更新关系标签位置到连线的中点
+    linkText
+        .attr("x", d => (d.source.x + d.target.x) / 2)
+        .attr("y", d => (d.source.y + d.target.y) / 2);
+}
+      // 防止节点移出可视区域
+      function boundPosition(node) {
+            const radius = 50; // 边距
+            node.x = Math.max(radius, Math.min(width - radius, node.x));
+            node.y = Math.max(radius, Math.min(height - radius, node.y));
+        }
+
+
+// 拖动事件
+function dragstarted(event, d) {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+        }
+
+        function dragged(event, d) {
+            d.fx = event.x;
+            d.fy = event.y;
+        }
+
+        function dragended(event, d) {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+        }
+
+        // 为节点添加拖拽功能
+        node.call(d3.drag()
+            .on("start", dragstarted)
+            .on("drag", dragged)
+            .on("end", dragended));
+    </script>
+</body>
+</html>

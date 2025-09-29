@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System</title>
+  <style>
+    body { margin: 0; }
+    canvas { display: block; }
+    .info-box {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 400px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+  
+  </style>
+  <!-- Include dat.gui library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+</head>
+<body>
+
+  <div class="info-box">
+    <p style="color: rgb(126, 100, 14);"><strong>Saturn - Cronus - Saturn</strong></p>
+    <p>In Roman mythology, Saturn was considered the corresponding deity of Cronus. Saturn not only symbolizes the passage of time, but also represents the rule and ruthlessness of Cronus. Cronus attempted to prevent a change in fate by devouring his own children, but ultimately his rule was overthrown by his son Zeus. Saturn's slow orbit and its massive volume symbolize Cronus' control over time and destiny. Saturn is one of the planets in the solar system with the slowest orbital period, taking approximately 29.5 years to complete one orbit around the Sun, which is consistent with Cronus' control over time and his symbol of waiting for fate to unfold. Saturn's rings are also often seen as a deep and gloomy symbol of Cronus, reminding people of his dominant position in the world order until it is ultimately overthrown.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    var renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = true; // Enable zooming with mouse wheel
+    controls.enablePan = true; // Enable panning
+    controls.enableDamping = true; // Add damping for smoothness
+    controls.dampingFactor = 0.25; // Damping factor (less drag)
+    controls.rotateSpeed = 0.35; // Rotation speed of the camera
+
+    var mercuryGeometry = new THREE.SphereBufferGeometry(8, 32, 32);
+    var mercuryTexture = new THREE.TextureLoader().load('./images/saturn.jpg');
+    var mercuryMaterial = new THREE.MeshBasicMaterial({ map: mercuryTexture });
+    var mercury = new THREE.Mesh(mercuryGeometry, mercuryMaterial);
+    scene.add(mercury);
+
+    camera.position.z = 40;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update(); // Update OrbitControls
+      mercury.rotation.y += 0.001;
+      renderer.render(scene, camera);
+    }
+
+    function setupGUI() {
+      // Create a GUI (dat.GUI)
+      const gui = new dat.GUI();
+
+      // Saturn information
+      const saturnInfo = {
+        "Name": "Saturn",
+        "Adjective": "Saturnian",
+        "Distance from Sun": "Perihelion: 1,353.572 km (9.041 AU), Aphelion: 1,514.502 km (10.123 AU)",
+        "Orbital Period": "10,759.22 days",
+        "Rotation Period": "0.44 days (equatorial)",
+        "Equatorial Radius": "58,232 km",
+        "Surface Gravity": "10.44 m/s²",
+        "Mass": "5.683 × 10^26 kg",
+        "Surface Temperature": "-139 °C",
+        "Composition": {
+          "Hydrogen": "96.3%",
+          "Helium": "3.25%",
+          "Others": "0.45% (including methane, ammonia, water vapor, and trace gases)"
+        }
+      };
+
+      // Display Saturn information using dat.GUI
+      const folderInfo = gui.addFolder('Saturn Information');
+      folderInfo.add(saturnInfo, 'Name').name('Name');
+      folderInfo.add(saturnInfo, 'Adjective').name('Adjective');
+      folderInfo.add(saturnInfo, 'Distance from Sun').name('Distance from Sun');
+      folderInfo.add(saturnInfo, 'Orbital Period').name('Orbital Period');
+      folderInfo.add(saturnInfo, 'Rotation Period').name('Rotation Period');
+      folderInfo.add(saturnInfo, 'Equatorial Radius').name('Equatorial Radius');
+      folderInfo.add(saturnInfo, 'Surface Gravity').name('Surface Gravity');
+      folderInfo.add(saturnInfo, 'Mass').name('Mass');
+      folderInfo.add(saturnInfo, 'Surface Temperature').name('Surface Temperature');
+      
+      const compositionFolder = folderInfo.addFolder('Composition');
+      compositionFolder.add(saturnInfo.Composition, 'Hydrogen').name('Hydrogen');
+      compositionFolder.add(saturnInfo.Composition, 'Helium').name('Helium');
+      compositionFolder.add(saturnInfo.Composition, 'Others').name('Others');
+    }
+
+    // Call setupGUI function to initialize the GUI
+    setupGUI();
+    animate();
+  </script>
+</body>
+</html>

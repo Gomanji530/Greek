@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System</title>
+  <style>
+    body { margin: 0; }
+    canvas { display: block; }
+    .info-box {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 400px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+  </style>
+  <!-- Include dat.gui library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+</head>
+<body>
+
+  <div class="info-box">
+    <p style="color: rgb(90, 99, 237);"><strong>Neptune - Poseidon - Neptune</strong></p>
+    <p>Poseidon is a sea god in ancient Greek mythology who ruled over the oceans and controlled storms, earthquakes, and horses. In Roman mythology, he was called Neptune, so the later discovered planet Neptune was named after him, symbolizing the vast, deep, and mysterious ocean. Poseidon, symbolized by his trident, can stir up the sea, create towering waves, calm storms, and restore calm to the sea surface. His personality is wild and unpredictable, like the ocean sometimes calm and sometimes violent and ruthless. In mythology, Poseidon is not only the ruler of the ocean, but also created horses and participated in the struggle for control over Olympus. Neptune's deep blue appearance matches the imagery of the ocean, just like Poseidon's unfathomable power. It is far away from the sun and located at the edge of the solar system, like Poseidon ruling over an ocean that is difficult for humans to fully control, full of mystery and power.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    var renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = true; // Enable zooming with mouse wheel
+    controls.enablePan = true; // Enable panning
+    controls.enableDamping = true; // Add damping for smoothness
+    controls.dampingFactor = 0.25; // Damping factor (less drag)
+    controls.rotateSpeed = 0.35; // Rotation speed of the camera
+
+    var mercuryGeometry = new THREE.SphereBufferGeometry(8, 32, 32);
+    var mercuryTexture = new THREE.TextureLoader().load('./images/neptune.jpg');
+    var mercuryMaterial = new THREE.MeshBasicMaterial({ map: mercuryTexture });
+    var mercury = new THREE.Mesh(mercuryGeometry, mercuryMaterial);
+    scene.add(mercury);
+
+    camera.position.z = 60;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update(); // Update OrbitControls
+      mercury.rotation.y += 0.001;
+      renderer.render(scene, camera);
+    }
+
+    function setupGUI() {
+      // Create a GUI (dat.GUI)
+      const gui = new dat.GUI();
+
+      // Neptune information
+      const neptuneInfo = {
+        "Name": "Neptune",
+        "Adjective": "Neptunian",
+        "Distance from Sun": "Perihelion: 4,452.940 km (29.766 AU), Aphelion: 4,553.946 km (30.441 AU)",
+        "Orbital Period": "60,190.03 days",
+        "Rotation Period": "0.67 days (retrograde)",
+        "Equatorial Radius": "24,622 km",
+        "Surface Gravity": "11.15 m/s²",
+        "Mass": "1.024 × 10^26 kg",
+        "Surface Temperature": "-201 °C",
+        "Composition": {
+          "Hydrogen": "80%",
+          "Helium": "19%",
+          "Methane": "1.5%",
+          "Others": "Trace amounts of water, ammonia, and methane ices"
+        }
+      };
+
+      // Display Neptune information using dat.GUI
+      const folderInfo = gui.addFolder('Neptune Information');
+      folderInfo.add(neptuneInfo, 'Name').name('Name');
+      folderInfo.add(neptuneInfo, 'Adjective').name('Adjective');
+      folderInfo.add(neptuneInfo, 'Distance from Sun').name('Distance from Sun');
+      folderInfo.add(neptuneInfo, 'Orbital Period').name('Orbital Period');
+      folderInfo.add(neptuneInfo, 'Rotation Period').name('Rotation Period');
+      folderInfo.add(neptuneInfo, 'Equatorial Radius').name('Equatorial Radius');
+      folderInfo.add(neptuneInfo, 'Surface Gravity').name('Surface Gravity');
+      folderInfo.add(neptuneInfo, 'Mass').name('Mass');
+      folderInfo.add(neptuneInfo, 'Surface Temperature').name('Surface Temperature');
+      
+      const compositionFolder = folderInfo.addFolder('Composition');
+      compositionFolder.add(neptuneInfo.Composition, 'Hydrogen').name('Hydrogen');
+      compositionFolder.add(neptuneInfo.Composition, 'Helium').name('Helium');
+      compositionFolder.add(neptuneInfo.Composition, 'Methane').name('Methane');
+      compositionFolder.add(neptuneInfo.Composition, 'Others').name('Others');
+    }
+
+    // Call setupGUI function to initialize the GUI
+    setupGUI();
+    animate();
+  </script>
+</body>
+</html>

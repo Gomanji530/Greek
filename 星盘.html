@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Chart</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Times New Roman', serif;
+            color: gold;
+            cursor: none; /* 隐藏默认鼠标 */
+        }
+
+        /* 背景容器 */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('星盘图.png'); /* 背景图 */
+            background-size: cover;
+            background-position: center;
+            transform-origin: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* 自定义鼠标光点 */
+        .cursor {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: rgb(226, 217, 113);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+            pointer-events: none;
+        }
+
+        /* 拖尾效果 */
+        .trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: rgba(239, 234, 62, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fadeOut 0.3s linear forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+
+        /* 信息框 */
+        .info-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            max-width: 600px;
+            background: rgba(50, 50, 50, 0.8);
+            padding: 20px;
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* 按钮样式 */
+        .explore-button, .zoom-button {
+            display: block;
+            margin: 10px auto 0;
+            padding: 0px 0px;
+            font-size: 1.1em;
+            background-color: rgba(255, 215, 0, 0.8);
+            border: none;
+            color: black;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .explore-button:hover, .zoom-button:hover {
+            background-color: rgba(255, 215, 0, 1);
+        }
+
+        /* 右上角按钮 */
+              /* 右上角按钮 */
+              .zoom-controls {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .zoom-row {
+            display: flex;
+            gap: 10px; /* 按钮间距 */
+        }
+
+
+        .zoom-button {
+            padding: 8px 12px;
+            font-size: 1em;
+        }
+
+        /* 隐藏信息框 */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景容器（可以缩放） -->
+    <div class="background-container" id="background-container"></div>
+
+    <!-- 自定义鼠标 -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- 信息框 -->
+    <div class="info-box" id="info-box">
+        <p>The star chart consists of six rings, displaying the ancient Greek names, Roman names, totems, corresponding celestial body symbols, corresponding constellation symbols, and corresponding constellations of seventeen ancient Greek mythological figures from the inside out.</p>
+        <button class="explore-button" id="explore-button">Explore</button>
+    </div>
+
+       <!-- 右上角 "Zoom in"、"Zoom out"、"Reset" 和 "Solar System" 按钮 -->
+       <div class="zoom-controls">
+        <div class="zoom-row">
+            <button class="zoom-button" id="zoom-in">Zoom in</button>
+            <button class="zoom-button" id="zoom-out">Zoom out</button>
+            <button class="zoom-button" id="reset">Reset</button>
+        </div>
+<button class="zoom-button" id="card-page">Twelve Olympians Cards</button>
+<button class="zoom-button" id="solar-system">Solar System</button>
+
+    </div>
+
+
+    <script>
+        // 处理鼠标移动轨迹
+        const cursor = document.getElementById("cursor");
+        document.addEventListener("mousemove", (e) => {
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
+
+            // 创建拖尾
+            const trail = document.createElement("div");
+            trail.classList.add("trail");
+            document.body.appendChild(trail);
+            trail.style.left = e.clientX + "px";
+            trail.style.top = e.clientY + "px";
+
+            setTimeout(() => {
+                trail.remove();
+            }, 300);
+        });
+
+        // 处理信息框的消失
+        document.getElementById("explore-button").addEventListener("click", function () {
+            document.getElementById("info-box").classList.add("hidden");
+        });
+
+        // 背景缩放功能
+        let scale = 1;
+        const background = document.getElementById("background-container");
+
+        document.getElementById("zoom-in").addEventListener("click", function () {
+            if (scale < 2) { // 限制最大缩放倍数为 2
+                scale *= 1.1;
+                background.style.transform = `scale(${scale})`;
+            }
+        });
+
+        document.getElementById("zoom-out").addEventListener("click", function () {
+            if (scale > 1) { // **不允许缩小到小于 1（默认大小）**
+                scale *= 0.9;
+                background.style.transform = `scale(${scale})`;
+            }
+        });
+
+        // Reset 按钮功能：恢复缩放
+        document.getElementById("reset").addEventListener("click", function () {
+            scale = 1;
+            background.style.transform = `scale(${scale})`;
+        });
+
+        // Solar System 按钮功能：跳转到 SolarSystem.html
+        document.getElementById("solar-system").addEventListener("click", function () {
+            window.location.href = "Solar System.html";
+        });
+
+        // Card Page 按钮功能：跳转到 card.html
+document.getElementById("card-page").addEventListener("click", function () {
+    window.location.href = "card.html";
+});
+
+    </script>
+</body>
+</html>

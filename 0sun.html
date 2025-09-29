@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System</title>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; }
+    canvas { display: block; }
+    .info-box {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 400px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+  </style>
+  <!-- Include dat.gui library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+</head>
+<body>
+
+  <!-- Apollo and Sun Info -->
+  <div class="info-box">
+    <p style="color: rgb(200, 30, 30);"><strong>Sun - Apollo - Apollo</strong></p>
+    <p>Apollo is the god of light, prophecy, music, and medicine in ancient Greek mythology, often closely associated with the sun. 
+    He is widely regarded as the sun god in later generations. As faith evolved, Apollo gradually replaced Helios as the symbol of the sun, 
+    believed to wield golden chariots, rising from the east every day, crossing the sky, and bringing light to the earth. His radiance 
+    not only illuminates the world, but also symbolizes knowledge, truth, and order, freeing the world from darkness and chaos.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(20, window.innerWidth / window.innerHeight, 0.1, 1000);
+    var renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = true; 
+    controls.enablePan = true; 
+    controls.enableDamping = true; 
+    controls.dampingFactor = 0.25; 
+    controls.rotateSpeed = 0.35; 
+
+    var sunGeometry = new THREE.SphereBufferGeometry(8, 32, 32);
+    var sunTexture = new THREE.TextureLoader().load('./images/sun.jpg');
+    var sunMaterial = new THREE.MeshBasicMaterial({ map: sunTexture });
+    var sun = new THREE.Mesh(sunGeometry, sunMaterial);
+    scene.add(sun);
+
+    camera.position.z = 70;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      sun.rotation.y += 0.001;
+      renderer.render(scene, camera);
+    }
+
+    function setupGUI() {
+      const gui = new dat.GUI();
+
+      const sunInfo = {
+        "Name": "Sun",
+        "Adjective": "Solar",
+        "Distance from Earth": "1 AU ≈ 1.496*10^8 km",
+        "Visual Brightness (V)": "-26.74",
+        "Absolute Magnitude": "4.83",
+        "Stellar Classification": "G2V",
+        "Metallicity": "Z = 0.0122",
+        "Equatorial Radius": "695,700 km",
+        "Surface Gravity (Equatorial)": "274 m/s^2",
+        "Mass": "1.9885*10^30 kg",
+        "Surface Temperature": "5,772 K",
+        "Luminosity (Lsol)": "3.828*10^26 W",
+        "Age": "≈4.6 billion years",
+        "Composition": {
+          "Hydrogen": "73.46%",
+          "Helium": "24.85%",
+          "Oxygen": "0.77%",
+          "Carbon": "0.29%",
+          "Iron": "0.16%",
+          "Others": "0.47%"
+        }
+      };
+
+      const folderInfo = gui.addFolder('Sun Information');
+      folderInfo.add(sunInfo, 'Name').name('Name');
+      folderInfo.add(sunInfo, 'Adjective').name('Adjective');
+      folderInfo.add(sunInfo, 'Distance from Earth').name('Distance from Earth');
+      folderInfo.add(sunInfo, 'Visual Brightness (V)').name('Visual Brightness (V)');
+      folderInfo.add(sunInfo, 'Absolute Magnitude').name('Absolute Magnitude');
+      folderInfo.add(sunInfo, 'Stellar Classification').name('Stellar Classification');
+      folderInfo.add(sunInfo, 'Metallicity').name('Metallicity');
+      folderInfo.add(sunInfo, 'Equatorial Radius').name('Equatorial Radius');
+      folderInfo.add(sunInfo, 'Surface Gravity (Equatorial)').name('Surface Gravity (Equatorial)');
+      folderInfo.add(sunInfo, 'Mass').name('Mass');
+      folderInfo.add(sunInfo, 'Surface Temperature').name('Surface Temperature');
+      folderInfo.add(sunInfo, 'Luminosity (Lsol)').name('Luminosity (Lsol)');
+      folderInfo.add(sunInfo, 'Age').name('Age');
+
+      const compositionFolder = folderInfo.addFolder('Composition');
+      compositionFolder.add(sunInfo.Composition, 'Hydrogen').name('Hydrogen');
+      compositionFolder.add(sunInfo.Composition, 'Helium').name('Helium');
+      compositionFolder.add(sunInfo.Composition, 'Oxygen').name('Oxygen');
+      compositionFolder.add(sunInfo.Composition, 'Carbon').name('Carbon');
+      compositionFolder.add(sunInfo.Composition, 'Iron').name('Iron');
+      compositionFolder.add(sunInfo.Composition, 'Others').name('Others');
+    }
+
+    setupGUI();
+    animate();
+  </script>
+</body>
+</html>

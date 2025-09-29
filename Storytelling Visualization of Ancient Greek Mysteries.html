@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storytelling Visualization of Ancient Greek Mysteries</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #faf0cd; /* 土黄色背景 */
+            font-family: 'Times New Roman', serif; /* 古典字体 */
+            color: #333; /* 深灰色文字 */
+            margin: 0;
+            padding: 0;
+
+        }
+        header {
+            background-image: url('./images/Header background.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            padding: 0px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        header h1 {
+            margin: 0;
+            padding-top: 200px; /* 更改顶部内边距以适应新布局 */
+            font-size: 3em; /* 增大标题尺寸 */
+            text-shadow: 2px 2px 4px #000; /* 添加黑色阴影 */
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav ul li {
+            margin: 0 10px;
+        }
+        nav ul li a {
+            display: block;
+            background-color: rgba(212, 203, 203, 0.5); /* 半透明灰色底面 */
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border: 1px solid #d6cdbe; 
+            border-radius: 5px; /* 圆角边框 */
+            font-size: 1em;
+            text-align: center;
+        }
+        nav ul li a:hover {
+            background-color: rgba(142, 135, 135, 0.8); /* 悬停时变为更深的灰色 */
+        }
+        section {
+            padding: 20px;
+            border-bottom: 1px solid #d1b68c;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #d1b68c;
+            color: #6d6b68;
+        }
+        form {
+            max-width: 600px;
+            margin: auto;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+        button {
+            background-color: #b39b74;
+            border: none;
+            color: #555450;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #cac0a2;
+        }
+
+        /* 时间线样式 */
+        .timeline-label {
+            font-size: 14px;
+            fill: gold;
+        }
+
+        /* 知识图谱样式 */
+        .node circle {
+            fill: lightblue;
+            stroke: #333;
+            stroke-width: 1.5px;
+        }
+        .node text {
+            font-size: 14px;
+            font-family: 'Times New Roman', serif;
+        }
+        .link {
+            stroke: #999;
+            stroke-opacity: 0.6;
+            stroke-width: 2px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Storytelling Visualization of Ancient Greek Mysteries</h1>
+        <nav>
+            <ul>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#primordial-gods">The Origin of the Primordial Gods</a></li>
+                <li><a href="#olympian-gods">The Rise of the Olympian Gods</a></li>
+                <li><a href="#myth-stories">Early Mythological Stories</a></li>
+                <li><a href="#heroes">The Beginning of the Age of Heroes</a></li>
+                <li><a href="#trojan-war">The Trojan War</a></li>
+                <li><a href="#continuation">Continuation of Mythological Stories</a></li>
+                <li><a href="#end">End of the Mythological Era</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="intro">
+        <h2>Introduction</h2>
+        <p>This website presents a comprehensive exploration of ancient Greek mythology, structured around a timeline divided into seven key periods. Each chapter utilizes cutting-edge visualization techniques—ranging from knowledge graphs and large language model text analysis to timeline visualizations, and immersive technologies such as UE (Unreal Engine), VR, and AR. These tools help narrate the mythological stories in a dynamic and engaging way. Our goal is to enhance the study and understanding of ancient Greek mythology within the digital humanities field, providing a modern approach to the popularization of these timeless tales.</p>
+
+        <!-- 插入时间线可视化 -->
+        <svg width="900" height="300"></svg>
+
+        <script src="https://d3js.org/d3.v7.min.js"></script>
+        <script>
+            const timelineData = [
+                { event: "The Origin of the Primordial Gods", span: 0 },
+                { event: "The Rise of the Olympian Gods", span: 2 },
+                { event: "Early Mythological Stories", span: 1 },
+                { event: "The Beginning of the Age of Heroes", span: 1.5 },
+                { event: "The Trojan War", span: 2 },
+                { event: "Continuation of Mythological Stories", span: 2 },
+                { event: "End of the Mythological Era ", span: 3 }
+            ];
+        
+            const svg = d3.select("svg");
+            const width = +svg.attr("width");
+            const height = +svg.attr("height");
+        
+            const sCurve = d3.line()
+                .x((d, i) => {
+                    const totalPoints = timelineData.length;
+                    const t = i / (totalPoints - 1);
+                    return t * (width - 200) + 100;
+                })
+                .y((d, i) => {
+                    const totalPoints = timelineData.length;
+                    const t = i / (totalPoints - 1);
+                    return height / 2 + Math.sin(t * Math.PI * 2) * 100;
+                })
+                .curve(d3.curveNatural);
+        
+            svg.append("path")
+                .datum(timelineData)
+                .attr("fill", "none")
+                .attr("stroke", "gold")
+                .attr("stroke-width", 3)
+                .attr("stroke-linejoin", "round")
+                .attr("stroke-linecap", "round")
+                .attr("stroke", "gold")
+                .attr("d", sCurve);
+        
+            svg.selectAll("circle")
+                .data(timelineData)
+                .enter()
+                .append("circle")
+                .attr("cx", (d, i) => {
+                    const totalPoints = timelineData.length;
+                    const t = i / (totalPoints - 1);
+                    return t * (width - 200) + 100;
+                })
+                .attr("cy", (d, i) => {
+                    const totalPoints = timelineData.length;
+                    const t = i / (totalPoints - 1);
+                    return height / 2 + Math.sin(t * Math.PI * 2) * 100;
+                })
+                .attr("r", 6)
+                .attr("fill", "gold")
+                .attr("stroke", "black")
+                .attr("stroke-width", 2);
+        
+            svg.selectAll(".timeline-label")
+                .data(timelineData)
+                .enter()
+                .append("text")
+                .attr("class", "timeline-label")
+                .attr("x", (d, i) => {
+                    const totalPoints = timelineData.length;
+                    const t = i / (totalPoints - 1);
+                    return t * (width - 200) + 100;
+                })
+                .attr("y", (d, i) => {
+                    const totalPoints = timelineData.length;
+                    const t = i / (totalPoints - 1);
+                    return height / 2 + Math.sin(t * Math.PI * 2) * 100 + (i % 2 === 0 ? -20 : 20);
+                })
+                .attr("text-anchor", "middle")
+                .attr("font-family", "Times New Roman")
+                .attr("font-size", "16px")
+                .attr("fill", "gold")
+                .attr("stroke", "black")
+                .attr("stroke-width", 0.5)
+                .text(d => d.event);
+        
+        </script>
+        
+    </section>
+
+    <!-- The Origin of the Primordial Gods with Knowledge Graph -->
+    <section id="primordial-gods">
+        <h2>The Origin of the Primordial Gods</h2>
+        <p>In the beginning of the cosmos, Chaos emerged first, a vast, formless void that embodied both darkness and light. Following Chaos, Gaia, the Earth Goddess, was born, bringing stability to the universe. After Gaia, Tartarus, the God of the Abyss, and Eros, the God of Love, also came into existence independently, marking the start of creation. </p>
+            <p>    From Gaia's touch, Uranus , the first ruler of the universe and embodiment of the heavens, was born. As the first King of the Gods, Uranus symbolized the sky and held dominion over the cosmos. However, his reign was marked by tyranny, and he was eventually overthrown by his son, Cronus. </p>
+                <p>    Cronus, after leading the Golden Age, became the second King of the Gods until he, too, was overthrown by his own son, Zeus. Most of the Titans, including Cronus, were imprisoned in Tartarus after their defeat.</p>
+                <p>    Below is a comprehensive knowledge graph that illustrates the intricate relationships between characters in Greek mythology. This visual guide can serve as a useful reference for you to quickly explore and understand the complex connections between primitive gods, the twelve Titans, the twelve Olympian main gods, and ordinary gods.</p>
+                <p> You can click on the following image to jump to the dynamic knowledge graph webpage:</p>
+     <!--点击后跳转知识图谱 -->
+     <a href="relationship.html" target="_blank">
+        <img src="relationship.png" alt="Click to view knowledge graph" style="width: 500px; height: 300px; margin-top: 10px;">
+    </a>
+</section>
+
+    <section id="olympian-gods">
+        <h2>The Rise of the Olympian Gods</h2>
+        <p>When Zeus, the son of Cronus, led a rebellion known as the Titanmachi, the rule of the primordial gods was challenged. After ten years of intense war, the Titans were overthrown and the Olympian gods led by Zeus came to power, marking a new era in Greek mythology. This transformation symbolizes the transition from chaos and primitive power to a more organized and structured divine order.        </p>
+        <p>The Olympian gods, residing on Mount Olympus, were seen as the new rulers of both heaven and earth. Though most often associated with twelve primary deities, the Olympian pantheon was not strictly limited to these twelve figures. The Olympian family was vast and included many other gods and goddesses who influenced every aspect of human life and the natural world.</p>
+        <p>You can click on the star chart below to explore the clergy and totems of the twelve Olympian gods and some other gods, as well as their relationships with celestial bodies, constellations:</p>
+         <!-- 点击后跳转星盘图 -->
+         <a href="Star chart.html" target="_blank">
+            <img src="星盘.png" alt="Click to view knowledge graph" style="width: 300px; height: 300px; margin-top: 10px;">
+        </a>
+    </section>
+
+    <section id="myth-stories">
+        <h2>Early Mythological Stories</h2>
+        <p>Early mythological stories laid the foundation for much of ancient Greek culture. These tales involve gods, mortals, and creatures in dramatic adventures and moral lessons, influencing the worldview of the ancient Greeks.</p>
+        <p>The early Greek mythological stories are rich and colorful. This website processes these mythological stories through large models and generates corresponding knowledge graphs:</p>
+    </section>
+
+    <section id="heroes">
+        <h2>The Beginning of the Age of Heroes</h2>
+        <p>The Age of Heroes marks the time when legendary figures such as Heracles, Theseus, and Perseus performed incredible feats. This era bridges the gap between the divine and human worlds, with heroes often possessing both divine and mortal qualities.</p>
+        <p>Taking Hercules' twelve tasks as an example, visualize the map route of the twelve tasks:</p>
+    </section>
+
+    <section id="trojan-war">
+        <h2>The Trojan War</h2>
+        <p>The Trojan War is one of the most famous episodes in Greek mythology. This war, fought between the city of Troy and a coalition of Greek city-states, has been immortalized in Homer's epic poems "The Iliad" and "The Odyssey."</p>
+        <p>The following is a Trojan horse scene created using UE and deployed in VR:</p>
+    </section>
+
+    <section id="continuation">
+        <h2>Continuation of Mythological Stories</h2>
+        <p>Greek mythology continued to evolve over time, with new stories and interpretations emerging. This section covers how later generations built upon early myths, adding their own interpretations and reshaping the mythological landscape.</p>
+        <p>Taking the story of King Oedipus as an example, use a multi character storybook to visualize the tragic story of Oedipus unknowingly killing his father and marrying his mother, leading to the Thebes royal family:</p>
+    </section>
+
+    <section id="end">
+        <h2>End of the Mythological Era</h2>
+        <p>The mythological era began to decline with the rise of philosophical thought and the influence of other cultures. This section explores how Greek mythology eventually transitioned into legend and folklore, with its characters and stories continuing to inspire art, literature, and culture throughout history.</p>
+    </section>
+
+    <section id="conclusion">
+        <h2>Conclusion</h2>
+        <p>This website promotes the digitalization of ancient Greek mythology research, providing valuable insights into its cultural and historical significance. By utilizing modern technologies such as knowledge graphs and visualizations, we aim to make these ancient stories accessible to a global audience.</p>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2024 Ancient Greek Mythical Figures Website. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

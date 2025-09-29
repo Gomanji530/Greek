@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System</title>
+  <style>
+    body { margin: 0; }
+    canvas { display: block; }
+    .info-box {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 400px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+  </style>
+  <!-- Include dat.gui library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+</head>
+<body>
+
+  <div class="info-box">
+    <p style="color: rgb(208, 205, 45);"><strong>Venus - Aphrodite - Venus</strong></p>
+    <p>In Roman mythology, Aphrodite was known as Venus and became a deity associated with the planet Venus. Venus is one of the brightest planets in the sky, often appearing in the sky at dawn or dusk. Because the brightness of Venus is in line with the beautiful qualities of Aphrodite, she has become a symbol of Venus. The radiance of Venus symbolizes the power of love and beauty represented by Aphrodite. The brightness and radiance of Venus also reflect Aphrodite's role in illuminating the soul in love and interpersonal relationships, hence Venus is often associated with love, attraction, and harmonious beauty.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    var renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = true; // Enable zooming with mouse wheel
+    controls.enablePan = true; // Enable panning
+    controls.enableDamping = true; // Add damping for smoothness
+    controls.dampingFactor = 0.25; // Damping factor (less drag)
+    controls.rotateSpeed = 0.35; // Rotation speed of the camera
+
+    var mercuryGeometry = new THREE.SphereBufferGeometry(8, 32, 32);
+    var mercuryTexture = new THREE.TextureLoader().load('./images/venus.jpg');
+    var mercuryMaterial = new THREE.MeshBasicMaterial({ map: mercuryTexture });
+    var mercury = new THREE.Mesh(mercuryGeometry, mercuryMaterial);
+    scene.add(mercury);
+
+    camera.position.z = 92;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update(); // Update OrbitControls
+      mercury.rotation.y += 0.001;
+      renderer.render(scene, camera);
+    }
+
+    function setupGUI() {
+      // Create a GUI (dat.GUI)
+      const gui = new dat.GUI();
+
+      // Venus information
+      const venusInfo = {
+        "Name": "Venus",
+        "Adjective": "Venusian, Cytherean, Venusine",
+        "Distance from Sun": "Perihelion: 107,476,259 km (0.718 AU), Aphelion: 108,942,109 km (0.728 AU)",
+        "Orbital Period": "224.701 Earth days",
+        "Rotation Period": "-243.025 Earth days (retrograde)",
+        "Equatorial Radius": "6,051.8 km",
+        "Surface Gravity": "8.87 m/s²",
+        "Mass": "4.8675*10^24 kg",
+        "Surface Temperature": "Min: 737 K, Mean: 737 K, Max: 737 K",
+        "Composition": {
+          "Carbon Dioxide": "96.5%",
+          "Nitrogen": "3.5%",
+          "Trace Elements": "Sulfur Dioxide, Argon, Water Vapor, Carbon Monoxide, Helium"
+        }
+      };
+
+      // Display Venus information using dat.GUI
+      const folderInfo = gui.addFolder('Venus Information');
+      folderInfo.add(venusInfo, 'Name').name('Name');
+      folderInfo.add(venusInfo, 'Adjective').name('Adjective');
+      folderInfo.add(venusInfo, 'Distance from Sun').name('Distance from Sun');
+      folderInfo.add(venusInfo, 'Orbital Period').name('Orbital Period');
+      folderInfo.add(venusInfo, 'Rotation Period').name('Rotation Period');
+      folderInfo.add(venusInfo, 'Equatorial Radius').name('Equatorial Radius');
+      folderInfo.add(venusInfo, 'Surface Gravity').name('Surface Gravity');
+      folderInfo.add(venusInfo, 'Mass').name('Mass');
+      folderInfo.add(venusInfo, 'Surface Temperature').name('Surface Temperature');
+      
+      const compositionFolder = folderInfo.addFolder('Composition');
+      compositionFolder.add(venusInfo.Composition, 'Carbon Dioxide').name('Carbon Dioxide');
+      compositionFolder.add(venusInfo.Composition, 'Nitrogen').name('Nitrogen');
+      compositionFolder.add(venusInfo.Composition, 'Trace Elements').name('Trace Elements');
+    }
+
+    // Call setupGUI function to initialize the GUI
+    setupGUI();
+
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神话时间线</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      background-color: black;
+      color: gold;
+      font-family: Arial, sans-serif;
+    }
+    .timeline-label {
+      font-size: 14px;
+      fill: gold;
+    }
+  </style>
+</head>
+<body>
+  <svg width="900" height="500"></svg> <!-- 增加宽度 -->
+
+  <script>
+    const timelineData = [
+      { event: "The Origin of the Primordial Gods", span: 0 },
+      { event: "The Rise of the Olympian Gods", span: 2 },
+      { event: "Early Mythological Stories", span: 1 },
+      { event: "The Beginning of the Age of Heroes", span: 1.5 },
+      { event: "The Trojan War", span: 2 },  
+      { event: "Continuation of Mythological Stories", span: 2 },
+      { event: "End of the Mythological Era ", span: 3 } 
+    ];
+
+    const svg = d3.select("svg");
+    const width = +svg.attr("width");
+    const height = +svg.attr("height");
+
+    // 修改曲线范围，进一步给左右留出更多的空间
+    const sCurve = d3.line()
+      .x((d, i) => {
+        const totalPoints = timelineData.length;
+        const t = i / (totalPoints - 1);
+        // 留出更多左右边距，确保文字显示
+        return t * (width - 200) + 100;  // 原本的 (width - 150) + 75 改为 (width - 200) + 100
+      })
+      .y((d, i) => {
+        const totalPoints = timelineData.length;
+        const t = i / (totalPoints - 1);
+        return height / 2 + Math.sin(t * Math.PI * 2) * 100;
+      })
+      .curve(d3.curveNatural); // 平滑曲线
+
+    // 生成S型曲线
+    svg.append("path")
+      .datum(timelineData)
+      .attr("fill", "none")
+      .attr("stroke", "gold")
+      .attr("stroke-width", 3)
+      .attr("d", sCurve);
+
+    // 添加时间点的圆点，均匀分布在S型曲线上
+    svg.selectAll("circle")
+      .data(timelineData)
+      .enter()
+      .append("circle")
+      .attr("cx", (d, i) => {
+        const totalPoints = timelineData.length;
+        const t = i / (totalPoints - 1);
+        return t * (width - 200) + 100;  // 同样修改为 (width - 200) + 100
+      })
+      .attr("cy", (d, i) => {
+        const totalPoints = timelineData.length;
+        const t = i / (totalPoints - 1);
+        return height / 2 + Math.sin(t * Math.PI * 2) * 100;
+      })
+      .attr("r", 6)
+      .attr("fill", "gold");
+
+    // 添加每个时间段的文本标签，位于时间点的上下方，避免重叠
+    svg.selectAll(".timeline-label")
+      .data(timelineData)
+      .enter()
+      .append("text")
+      .attr("class", "timeline-label")
+      .attr("x", (d, i) => {
+        const totalPoints = timelineData.length;
+        const t = i / (totalPoints - 1);
+        return t * (width - 200) + 100;  // 同样修改为 (width - 200) + 100
+      })
+      .attr("y", (d, i) => {
+        const totalPoints = timelineData.length;
+        const t = i / (totalPoints - 1);
+        return height / 2 + Math.sin(t * Math.PI * 2) * 100 + (i % 2 === 0 ? -20 : 20); // 上下交错显示
+      })
+      .attr("text-anchor", "middle")
+      .text(d => d.event);
+
+  </script>
+</body>
+</html>

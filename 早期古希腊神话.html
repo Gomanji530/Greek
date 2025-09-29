@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Early Mythological Stories</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('早期神话故事背景.png'); /* 设置背景图片 */
+            background-size: cover; /* 使背景图片覆盖整个页面 */
+            background-position: center;
+            background-color: #faf0cd; 
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 3em;
+            color: rgb(250, 250, 241);
+            text-shadow: 2px 2px 4px #4e3d05;
+        }
+
+        section {
+            padding: 25px;
+            background-color: rgba(240, 228, 194, 0.5);
+            border-radius: 20px;
+            margin: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #d1b68c;
+            color: #6d6b68;
+        }
+
+        nav {
+            position: relative;
+            width: 100%;
+        }
+
+        /* 图标的样式 */
+        #olympic-gods-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 20px; 
+            text-decoration: none;
+        }
+
+        #home-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            text-decoration: none;
+        }
+
+        #hero-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            text-decoration: none;
+        }
+
+        /* 图标的大小 */
+        #olympic-gods-icon img,
+        #home-icon img,
+        #hero-icon img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: 2px solid #d6cdbe;
+        }
+
+        /* 图片容器样式 */
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: -20px;
+            flex-grow: 1;
+        }
+
+        .image-container img {
+            height: auto;
+            max-height: 150px; /* 设置两张图片高度一致 */
+        }
+
+        .image-container img:first-child {
+            width: auto;
+            margin-right: 0px; /* 往右移动 */
+        }
+
+        .image-container img:last-child {
+            width: auto;
+            margin-left: -150px; /* 往左移动 */
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Early Mythological Stories</h1>
+    </header>
+
+    <section>
+        <p>Early mythological stories laid the foundation for ancient Greek culture, shaping its religious beliefs, artistic expressions, and philosophical traditions. These stories have been passed down through oral traditions and later recorded in epic and theatrical works, depicting the interaction of gods, mortals, and mythical creatures in dramatic adventures filled with heroism, betrayal, and moral lessons. They provide explanations for natural phenomena, human emotions, and social values, reinforcing ideals such as honor, fate, and the consequences of arrogance. These myths not only influenced the worldview of ancient Greeks, but also influenced the literary, artistic, and narrative traditions of later civilizations.</p>
+
+        <p>The early Greek mythological stories are rich and colorful. This website processes these mythological stories through large models and generates corresponding knowledge graphs. You can click on the image below to enter the "Knowledge Graph of Early Mythical Stories" website to explore.</p>
+
+        
+        <!-- 图片容器 -->
+        <!-- 图片容器 -->
+        <div class="image-container">
+            <!-- <img src="早期神话故事.png" alt="Early Greek Stories"> -->
+            <a href="神话故事知识图谱.html" title="Early Greek Stories Knowledge Graph">
+                <img src="神话故事知识图谱.png" alt="Early Greek Stories Knowledge Graph">
+            </a>
+        </div>
+
+
+        <!-- 插入图标 -->
+        <a id="olympic-gods-icon" href="奥林匹斯.html">
+            <img src="olympic-gods-icon.png" alt="primordial">
+        </a>
+
+        <a id="home-icon" href="首页.html">
+            <img src="home-icon.png" alt="Home">
+        </a>
+
+        <a id="hero-icon" href="英雄.html">
+            <img src="hero-icon.png" alt="hero">
+        </a>
+    </section>
+</body>
+</html>

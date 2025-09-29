@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title style="color: white;">Star Chart Example</title> <!-- Title in white -->
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150vh;
+            margin: 0;
+            background: #000000;
+            color: white; /* Ensure that text like title is white */
+        }
+    </style>
+</head>
+<body>
+    <div id="star-chart"></div>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script>
+        const chart = () => {
+            const width = 954 + 28; // Set the total width
+            const height = width;   // Set the total height
+            const cx = width / 2;   // Center x
+            const cy = height / 2;  // Center y
+
+            const outerRadius = width / 2 - 30; // Adjusted outer radius to fit within the view
+
+            const svg = d3.create("svg")
+                .attr("width", width)
+                .attr("height", height)
+                .attr("viewBox", [0, 0, width, height])
+                .attr("style", "display: block; margin: 0 -14px; width: 100%; height: auto; font: 10px sans-serif; color: white; background: radial-gradient(#081f4b 0%, #061616 100%);")
+                .attr("text-anchor", "middle")
+                .attr("fill", "currentColor");
+
+            // Draw concentric rings (8 rings)
+            for (let i = 1; i <= 8; i++) {
+                svg.append("circle")
+                    .attr("cx", cx)
+                    .attr("cy", cy)
+                    .attr("r", i * (outerRadius / 8))  // Adjusted for 8 rings
+                    .attr("fill", "none")
+                    .attr("stroke", "white")
+                    .attr("stroke-opacity", 0.2);
+            }
+
+            // Draw radial lines to divide into 18 segments
+            const segments = 18;
+            const angleStep = (2 * Math.PI) / segments;
+            for (let i = 0; i < segments; i++) {
+                const angle = i * angleStep;
+                const x = cx + Math.cos(angle) * outerRadius;
+                const y = cy + Math.sin(angle) * outerRadius;
+
+                svg.append("line")
+                    .attr("x1", cx)
+                    .attr("y1", cy)
+                    .attr("x2", x)
+                    .attr("y2", y)
+                    .attr("stroke", "white")
+                    .attr("stroke-opacity", 0.2);
+            }
+
+            // Add thick outer ring boundary
+            svg.append("circle")
+                .attr("cx", cx)
+                .attr("cy", cy)
+                .attr("r", outerRadius)  // Outer ring radius
+                .attr("fill", "none")
+                .attr("stroke", "white")
+                .attr("stroke-width", 4);  // Make the outer ring thicker
+
+            return svg.node();
+        };
+
+        // Append the chart to the container
+        document.getElementById('star-chart').appendChild(chart());
+    </script>
+</body>
+</html>

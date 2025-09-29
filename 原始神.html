@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Origin of the Primordial Gods</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('原始神背景.png'); /* 设置背景图片 */
+            background-size: cover; /* 使背景图片覆盖整个页面 */
+            background-position: center;
+            background-color: #faf0cd; 
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 3em;
+            color: rgb(250, 250, 241);
+            text-shadow: 2px 2px 4px #4e3d05;
+        }
+
+        section {
+            padding: 25px;
+            background-color: rgba(240, 228, 194, 0.6);
+            border-radius: 20px;
+            margin: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #d1b68c;
+            color: #6d6b68;
+        }
+
+        nav {
+            position: relative;
+            width: 100%;
+        }
+
+        /* 图标的样式 */
+        #introduction-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 20px; 
+            text-decoration: none;
+        }
+
+        #home-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-decoration: none;
+        }
+
+        #olympic-gods-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            text-decoration: none;
+        }
+
+        /* 图标的大小 */
+        #introduction-icon img,
+        #home-icon img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: 2px solid #d6cdbe;
+        }
+
+        #olympic-gods-icon img {
+            width: 50px; 
+            height: 50px;
+            border-radius: 50px;
+            border: 2px solid #d6cdbe;
+        }
+
+        /* 图片容器样式 */
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+
+        .image-container img {
+            height: auto;
+            max-height: 150px; /* 设置两张图片高度一致 */
+        }
+
+        .image-container img:first-child {
+            width: auto;
+            margin-right: -200px; /* 往右移动 */
+        }
+
+        .image-container img:last-child {
+            width: auto;
+            margin-left: 250px; /* 往左移动 */
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The Origin of the Primordial Gods</h1>
+    </header>
+
+    <section>
+        <p>In the beginning of the cosmos, Chaos emerged first, a vast, formless void that embodied both darkness and light. Following Chaos, Gaia, the Earth Goddess, was born, bringing stability to the universe. After Gaia, Tartarus, the God of the Abyss, and Eros, the God of Love, also came into existence independently, marking the start of creation.From Gaia's touch, Uranus, the first ruler of the universe and embodiment of the heavens, was born. As the first King of the Gods, Uranus symbolized the sky and held dominion over the cosmos. However, his reign was marked by tyranny, and he was eventually overthrown by his son, Cronus.Cronus, after leading the Golden Age, became the second King of the Gods until he, too, was overthrown by his own son, Zeus. Most of the Titans were imprisoned in Tartarus after their defeat.</p>
+
+        <p>The bottom right image is a link to a comprehensive knowledge graph, illustrating the intricate relationships between characters in Greek mythology. This visual guide can serve as a useful reference for you to quickly explore and understand the complex connections between primitive gods, twelve Titans, twelve Olympian main gods, and ordinary gods.</p>
+
+        <!-- 图片容器 -->
+        <div class="image-container">
+           <!-- <img src="原始神.png" alt="Primordial Gods"> -->
+            <a href="relationship.html"  title="Relationship Graph">
+                <img src="relationship.png" alt="Relationship Graph">
+            </a>
+        </div>
+
+        <!-- 插入图标 -->
+        <a id="introduction-icon" href="介绍.html">
+            <img src="introduction-icon.png" alt="Introduction">
+        </a>
+
+        <a id="home-icon" href="首页.html">
+            <img src="home-icon.png" alt="Home">
+        </a>
+
+        <a id="olympic-gods-icon" href="奥林匹斯.html">
+            <img src="olympic-gods-icon.png" alt="Olympic Gods">
+        </a>
+    </section>
+</body>
+</html>

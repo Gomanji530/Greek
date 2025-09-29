@@ -1,0 +1,27 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+#map-container {
+    position: relative;
+    width: fit-content;
+}
+
+#map-image {
+    display: block;
+}
+
+#map-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.tooltip {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px;
+    border-radius: 3px;
+    display: none;
+}

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      background-image: url('plot.png');
+      font-family: 'Cinzel', serif;
+    }
+
+    svg {
+      background-color: #f0e6d2;
+      /* 古希腊风格的背景色 */
+      opacity: 0.8; /* 使整个 SVG 透明度降低 */
+    }
+
+  .line {
+      fill: none;
+      stroke-width: 2px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      opacity: 0.7;
+    }
+
+  .axis path,
+  .axis line {
+      fill: none;
+      stroke: #5B3222;
+      shape-rendering: crispEdges;
+    }
+
+  .axis text {
+      fill: #5B3222;
+      display: none; /* 隐藏Y轴的数据 */
+    }
+
+  .legend rect {
+      stroke: #5B3222;
+    }
+
+  .tooltip {
+      position: absolute;
+      text-align: center;
+      width: 140px;
+      height: auto;
+      padding: 2px;
+      font: 12px sans-serif;
+      background: lightsteelblue;
+      border: 0px;
+      border-radius: 8px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .chart-title {
+      text-align: center;
+      font-size: 35px;
+      font-weight: bold;
+      fill: #5B3222; /* 改变标题字体的颜色为橙色（示例颜色，可按需修改） */
+    }
+    .chart-introduction{
+      font-size: 18px;
+      fill: #5B3222; /* 改变标题字体的颜色为橙色（示例颜色，可按需修改） */
+    }
+  </style>
+</head>
+
+<body>
+   <svg width="1200" height="600">
+  </svg>
+  
+   
+   <div class="tooltip" id="tooltip"></div>
+   <script>
+     var svg = d3.select("svg"),
+       width = 1000,
+       height = 600,
+       margin = { top: 160, right: 30, bottom: 50, left: 60 };
+ 
+     var xScale = d3.scaleBand()
+    .range([margin.left, width - margin.right])
+    .padding(0.1);
+ 
+     var yScale = d3.scaleLinear()
+    .range([height - margin.bottom, margin.top]);
+    
+
+    // 修正数据，保持大小写一致
+    var storyPoints = ["Seek Oracle", "Oedipus was a child of Laius and Jocasta. Fearing a prophecy that their son would kill Laius and marry Jocasta, they pierced his ankles and left him to die on a mountainside. However, a shepherd found and saved the baby, who then grew up in Corinth, unaware of his true identity.", "With the plague ravaging Thebes, Oedipus was committed to saving the city. He questioned the people, including the blind prophet Tiresias, and gradually uncovered the dark secrets that were the root of the city's affliction. Through his efforts, he aimed to fulfill the oracle's demand and lift the curse from Thebes.", "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering."];
+    var odipusData = [
+      { point: "Seek Oracle", mood: 7 },
+      { point: "Oedipus was a child of Laius and Jocasta. Fearing a prophecy that their son would kill Laius and marry Jocasta, they pierced his ankles and left him to die on a mountainside. However, a shepherd found and saved the baby, who then grew up in Corinth, unaware of his true identity.", mood: 7 },
+      { point: "With the plague ravaging Thebes, Oedipus was committed to saving the city. He questioned the people, including the blind prophet Tiresias, and gradually uncovered the dark secrets that were the root of the city's affliction. Through his efforts, he aimed to fulfill the oracle's demand and lift the curse from Thebes.", mood: 7 },
+      { point: "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", mood: 7 },
+      { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 7 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 7 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 7 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 7 }
+    ];
+
+    var fatherData = [
+      { point: "Seek Oracle", mood: 7.2 },
+      { point: "Oedipus was a child of Laius and Jocasta. Fearing a prophecy that their son would kill Laius and marry Jocasta, they pierced his ankles and left him to die on a mountainside. However, a shepherd found and saved the baby, who then grew up in Corinth, unaware of his true identity.", mood: 11 },
+      { point: "With the plague ravaging Thebes, Oedipus was committed to saving the city. He questioned the people, including the blind prophet Tiresias, and gradually uncovered the dark secrets that were the root of the city's affliction. Through his efforts, he aimed to fulfill the oracle's demand and lift the curse from Thebes.", mood: 7.1 },
+      { point: "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", mood: 7 }
+     
+    ]
+
+    var motherData = [
+    { point: "Seek Oracle", mood: 7.1 },
+      { point: "Oedipus was a child of Laius and Jocasta. Fearing a prophecy that their son would kill Laius and marry Jocasta, they pierced his ankles and left him to die on a mountainside. However, a shepherd found and saved the baby, who then grew up in Corinth, unaware of his true identity.", mood: 10 },
+      { point: "With the plague ravaging Thebes, Oedipus was committed to saving the city. He questioned the people, including the blind prophet Tiresias, and gradually uncovered the dark secrets that were the root of the city's affliction. Through his efforts, he aimed to fulfill the oracle's demand and lift the curse from Thebes.", mood: 10 },
+      { point: "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", mood: 10 },
+      { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 7.2 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 7.3 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 7.1 }
+    ];
+
+    var adoptedFatherData = [
+      { point: "Oedipus was a child of Laius and Jocasta. Fearing a prophecy that their son would kill Laius and marry Jocasta, they pierced his ankles and left him to die on a mountainside. However, a shepherd found and saved the baby, who then grew up in Corinth, unaware of his true identity.", mood: 7 },
+      { point: "With the plague ravaging Thebes, Oedipus was committed to saving the city. He questioned the people, including the blind prophet Tiresias, and gradually uncovered the dark secrets that were the root of the city's affliction. Through his efforts, he aimed to fulfill the oracle's demand and lift the curse from Thebes.", mood: 12 },
+      { point: "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", mood: 12 },
+      { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 12 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 12 },
+    ];
+
+    var seerData = [
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 7.1 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 8 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 8 }
+    ];
+
+    var GoatherdData = [
+      { point: "Oedipus was a child of Laius and Jocasta. Fearing a prophecy that their son would kill Laius and marry Jocasta, they pierced his ankles and left him to die on a mountainside. However, a shepherd found and saved the baby, who then grew up in Corinth, unaware of his true identity.", mood: 6.9 },
+      { point: "With the plague ravaging Thebes, Oedipus was committed to saving the city. He questioned the people, including the blind prophet Tiresias, and gradually uncovered the dark secrets that were the root of the city's affliction. Through his efforts, he aimed to fulfill the oracle's demand and lift the curse from Thebes.", mood: 6 },
+      { point: "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", mood: 6 },
+      { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 6 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 6 },
+      { point: "ConfrontationWhen the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 6.9 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 6 }
+    ];
+
+    var brotherData = [
+      { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 7.1 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 7.2 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 9 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 9 }
+    ];
+
+    var SphinxData = [
+      { point: "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", mood: 7.1 },
+      { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 13 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 13 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 13 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 13 }
+    ];
+
+    var MessengerData = [
+      { point: "Oedipus was a child of Laius and Jocasta. Fearing a prophecy that their son would kill Laius and marry Jocasta, they pierced his ankles and left him to die on a mountainside. However, a shepherd found and saved the baby, who then grew up in Corinth, unaware of his true identity.", mood: 6.8 },
+      { point: "With the plague ravaging Thebes, Oedipus was committed to saving the city. He questioned the people, including the blind prophet Tiresias, and gradually uncovered the dark secrets that were the root of the city's affliction. Through his efforts, he aimed to fulfill the oracle's demand and lift the curse from Thebes.", mood: 5 },
+      { point: "Unknowingly, Oedipus, on his journey, encountered and got into an altercation with a man, who was actually his father, Laius. In the ensuing fight, Oedipus killed Laius, fulfilling part of the prophecy that had haunted his family.", mood: 5 },
+      { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 5 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 5 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 6.8 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 5 }
+    ];
+
+    var AntigoneData = [
+    { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 6.9 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 4 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 4 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 6.9 }
+    ];
+
+    var IsmeneData = [
+    { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 6.8 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 3 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 3 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 3 }
+    ];
+
+    var PolynicesData = [
+    { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 6.7 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 2 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 2 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 1.5 }
+    ];
+
+    var EteoclesData = [
+    { point: "After solving the riddle of the Sphinx and becoming the king of Thebes, Oedipus married Jocasta, who was, unbeknownst to him, his mother. Their relationship was based on ignorance of their true kinship.", mood: 6.6 },
+      { point: "As Oedipus dug deeper into the mystery of the former king's death, he gradually pieced together the fragments of the truth. The revelations from various sources, including the shepherd who had saved him as a baby, made him realize the horrifying reality that he had killed his father and married his mother. This discovery shattered his world and led to his downfall.", mood: 1 },
+      { point: "When the full truth was about to be revealed, Oedipus had a fierce confrontation with Jocasta. She tried to prevent him from uncovering the final pieces of the truth, but Oedipus was relentless. Their argument was filled with anguish and desperation as the inevitable doom loomed over them.", mood: 1 },
+      { point: "After the tragic revelations, Oedipus, in a state of utter despair and self-loathing, blinded himself. He then asked to be exiled from Thebes. He left the city that had once hailed him as a hero, now a broken and shamed man, accompanied by his daughter Antigone, to face a life of wandering and suffering.", mood: 1.5 }
+    ];
+
+    xScale.domain(storyPoints);
+    yScale.domain([1, 13]);
+
+    var title = svg.append("text")
+   .attr("x", 600)
+   .attr("y", 60)
+   .attr("color", "red")
+   .attr("text-anchor", "middle")
+   .attr("font-family", "Verdana") // 更改标题字体为Verdana
+   .attr("font-size", "30px") // 更改标题字体大小为40px
+   .attr("class", "chart-title")
+   .text("Plot visualization of King Oedipus");
+   
+
+    // 在SVG内部添加图表介绍文本并设置字体和大小
+    var description = svg.append("text")
+   .attr("x", 600)
+   .attr("y", 90)
+   .attr("text-anchor", "middle")
+   .attr("font-family", "Tahoma") // 更改图表介绍字体为Tahoma
+   .attr("font-size", "20px") // 更改图表介绍字体大小为20px
+   .attr("class", "chart-introduction")
+   .text("This is a visualization of the plot of King Oedipus, with King Oedipus himself as the main axis, and other ");
+
+   var description = svg.append("text")
+   .attr("x", 600)
+   .attr("y", 120)
+   .attr("text-anchor", "middle")
+   .attr("font-family", "Tahoma") // 更改图表介绍字体为Tahoma
+   .attr("font-size", "20px") // 更改图表介绍字体大小为20px
+   .attr("class", "chart-introduction")
+   .text("characters close to the main axis at the time of the event, which represents the plot of the drama stage is happening.");
+
+
+    //svg.append("g")
+    //.attr("transform", "translate(0," + (height - margin.bottom) + ")")
+    //.attr("class", "axis line")
+    //.call(d3.axisBottom(xScale));
+
+    // 隐藏Y轴数据
+    // svg.append("g")
+    // .attr("transform", "translate(" + margin.left + ",0)")
+    // .call(d3.axisLeft(yScale));
+
+    var line = d3.line()
+    .x(function (d) { return xScale(d.point) + xScale.bandwidth() / 2; })
+    .y(function (d) { return yScale(d.mood); })
+    .curve(d3.curveBasis); // 使用柔和的曲线插值
+
+    var colors = ["#585b5c", "#495f56", "#b4543c", "#322946", "#6f88a7", "#aaac95", "#97754d", "#7895b2", "#d8c37a", "#5c7a7b", "#a75738", "#889966", "#c59088"]; // 古希腊风格的颜色
+
+    svg.append("path")
+    .datum(odipusData)
+    .attr("class", "line")
+    .attr("stroke", colors[0])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(fatherData)
+    .attr("class", "line")
+    .attr("stroke", colors[1])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(motherData)
+    .attr("class", "line")
+    .attr("stroke", colors[2])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(adoptedFatherData)
+    .attr("class", "line")
+    .attr("stroke", colors[3])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(seerData)
+    .attr("class", "line")
+    .attr("stroke", colors[4])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(brotherData)
+    .attr("class", "line")
+    .attr("stroke", colors[5])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(SphinxData)
+    .attr("class", "line")
+    .attr("stroke", colors[6])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(MessengerData)
+    .attr("class", "line")
+    .attr("stroke", colors[7])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(GoatherdData)
+    .attr("class", "line")
+    .attr("stroke", colors[8])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(AntigoneData)
+    .attr("class", "line")
+    .attr("stroke", colors[9])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(IsmeneData)
+    .attr("class", "line")
+    .attr("stroke", colors[10])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(PolynicesData)
+    .attr("class", "line")
+    .attr("stroke", colors[11])
+    .attr("d", line);
+
+    svg.append("path")
+    .datum(EteoclesData)
+    .attr("class", "line")
+    .attr("stroke", colors[12])
+    .attr("d", line);
+
+    // 添加图例并使其更靠右
+    var legend = svg.selectAll(".legend")
+    .data(["Oedipus", "Father", "Mother", "Adopted Farther", "Seer", "Brother", "Sphinx", "Messenger", "Goatherd", "Antigone", "Ismene", "Polynices", "Eteocles"])
+    .enter().append("g")
+    .attr("class", "legend")
+    .attr("transform", function (d, i) { return "translate(" + (width - margin.right - 20) + "," + (margin.top + i * 20) + ")"; });
+
+    legend.append("rect")
+    .attr("x", 0)
+    .attr("width", 18)
+    .attr("height", 18)
+    .attr("fill", function (d, i) { return colors[i]; });
+
+    legend.append("text")
+    .attr("x", 24)
+    .attr("y", 9)
+    .attr("dy", ".35em")
+    .style("text-anchor", "start")
+    .text(function (d) { return d; });
+
+    // 添加动画
+    svg.selectAll(".line")
+    .transition()
+    .duration(1000)
+    .attr("d", line);
+
+    // 添加鼠标悬停提示
+  
+// 假设这里的odipusData长度为8，如果实际长度不同需相应调整逻辑
+var tooltip = d3.select("#tooltip");
+
+svg.selectAll(".points")
+   .data(odipusData)
+   .enter().append("circle")
+   .attr("class", "point")
+   .attr("cx", function (d) { return xScale(d.point) + xScale.bandwidth() / 2; })
+   .attr("cy", function (d) { return yScale(d.mood); })
+   .attr("r", 5)
+   .style("fill", "white")
+   .on("mouseover", function (event, d, i) {
+        var customContent = "";
+        switch (i) {
+            case 0:
+                customContent = "A";
+                break;
+            case 1:
+                customContent = "B";
+                break;
+            case 2:
+                customContent = "C";
+                break;
+            case 3:
+                customContent = "D";
+                break;
+            case 4:
+                customContent = "E";
+                break;
+            case 5:
+                customContent = "F";
+                break;
+            case 6:
+                customContent = "G";
+                break;
+            case 7:
+                customContent = "H";
+                break;
+        }
+        tooltip.transition()
+           .duration(200)
+           .style("opacity",.9);
+        tooltip.html("<strong>" + d.point + "</strong><br/>" + customContent)
+           .style("left", (event.pageX + 5) + "px")
+           .style("top", (event.pageY - 28) + "px");
+    })
+   .on("mouseout", function (d) {
+        tooltip.transition()
+           .duration(500)
+           .style("opacity", 0);
+    });
+    // 修正未定义变量错误，假设这里使用brotherData作为示例数据集
+    /*svg.selectAll(".nodes")
+    .data(brotherData)
+    .enter().append("circle")
+    .attr("class", "node")
+    .attr("cx", function (d) { return xScale(d.point) + xScale.bandwidth() / 2; })
+    .attr("cy", function (d) { return yScale(d.mood); })
+    .attr("r", 5)
+    .style("fill", "000000")
+    .on("mouseover", function (event, d) {
+        d3.select("#tooltip")
+        .style("opacity", 1)
+        .html("<strong>" + d.point + "</strong><br/>"
+            + d.mood)
+        .style("left", (event.pageX + 5) + "px")
+        .style("top", (event.pageY - 28) + "px");
+      })
+    .on("mouseout", d); {
+        d3.select("#tooltip")
+        .style("opacity", 0); // 鼠标移出时隐藏提示
+      };*/
+  </script>
+</body>
+
+</html>
